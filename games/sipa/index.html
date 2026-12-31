@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="tl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Sipa - Tara Laro</title>
+<link rel="icon" href="../../brand/out/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../../brand/out/favicon.png">
+<link rel="apple-touch-icon" href="../../brand/out/apple-touch-icon.png">
+<style>
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+  body { display: grid; place-items: center; }
+  canvas { display: block; touch-action: none; user-select: none; -webkit-user-select: none; }
+</style>
+</head>
+<body>
+<canvas id="game" aria-label="Larong Sipa"></canvas>
+<!-- Engine (order matters: core first, app last) -->
+<script src="../../engine/core.js"></script>
+<script src="../../engine/rng.js"></script>
+<script src="../../engine/loop.js"></script>
+<script src="../../engine/input.js"></script>
+<script src="../../engine/entities.js"></script>
+<script src="../../engine/collision.js"></script>
+<script src="../../engine/spawner.js"></script>
+<script src="../../engine/ui.js"></script>
+<script src="../../engine/particles.js"></script>
+<script src="../../engine/camera.js"></script>
+<script src="../../engine/warpgrid.js"></script>
+<script src="../../engine/audio.js"></script>
+<script src="../../engine/sfx-config.js"></script>
+<script src="../../engine/sfx.js"></script>
+<script src="../../engine/scenes.js"></script>
+<script src="../../engine/app.js"></script>
+<!-- Game (wika.js holds the menu words all games share) -->
+<script src="../wika.js"></script>
+<script src="config.js"></script>
+<script src="art.js"></script>
+<script src="bot.js"></script>
+<script src="hud.js"></script>
+<script src="play.js"></script>
+<script src="screens.js"></script>
+<script>
+  const app = new DA.App({ canvas: document.getElementById('game'), background: SP.CONFIG.palette.bg });
+  app.start(app.params.get('bot') === '1' ? new SP.PlayScene({ bot: true, seed: app.seed }) : new SP.TitleScene());
+</script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "daily-arcade-tools",
+  "private": true,
+  "description": "Optional dev tools (demo recorder, balance simulator, brand export). The games themselves need nothing.",
+  "scripts": {
+    "record": "node record.js",
+    "simulate": "node simulate.js",
+    "brand": "node brand.js"
+  },
+  "dependencies": {
+    "puppeteer-core": "^23.11.1",
+    "sharp": "^0.35.6"
+  }
+}

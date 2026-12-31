@@ -1,0 +1,16 @@
+# Dependencies (only the optional tools have any)
+node_modules/
+
+# Recorder output - large, and easy to regenerate with tools/record.js
+/demo/*
+!/demo/.gitkeep
+
+# Logs
+*.log
+
+# OS and editor cruft
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

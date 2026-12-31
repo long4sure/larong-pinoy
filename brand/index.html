@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="tl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brand - Tara Laro</title>
+<link rel="icon" href="out/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="out/favicon.png">
+<link rel="apple-touch-icon" href="out/apple-touch-icon.png">
+<style>
+  body { margin: 0; padding: 28px; color: #1d1140; background: #fff7e0; font: 16px/1.5 "Trebuchet MS", "Segoe UI", system-ui, sans-serif; }
+  h1 { margin: 0 0 4px; font-family: "Arial Black", sans-serif; color: #e3262e; }
+  figure { margin: 26px 0 0; }
+  figcaption { margin-bottom: 8px; font-weight: 700; }
+  canvas { display: block; max-width: 100%; }
+  /* Checks show through wherever a picture is transparent */
+  canvas.malinaw { background: repeating-conic-gradient(#d8d2e4 0 25%, #ffffff 0 50%) 0 0 / 32px 32px; }
+</style>
+</head>
+<body>
+<h1>Tara Laro: brand assets</h1>
+<p>Each picture below is drawn at its exact pixel size. <code>node tools/brand.js</code> saves them all to <code>brand/out/</code>.</p>
+<main id="assets"></main>
+<!-- The cover borrows the real characters from every game -->
+<script src="../engine/core.js"></script>
+<script src="../engine/rng.js"></script>
+<script src="../engine/ui.js"></script>
+<script src="../games/survivor-arena/config.js"></script>
+<script src="../games/survivor-arena/art.js"></script>
+<script src="../games/neon-dash/config.js"></script>
+<script src="../games/neon-dash/art.js"></script>
+<script src="../games/sari-sari/config.js"></script>
+<script src="../games/sari-sari/art.js"></script>
+<script src="../games/patintero/config.js"></script>
+<script src="../games/patintero/art.js"></script>
+<script src="brand.js"></script>
+</body>
+</html>
