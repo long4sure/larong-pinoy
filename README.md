@@ -2,9 +2,10 @@
 
 **TARA, LARO!** Mga laro ng araw-araw, gawa sa Pinas.
 
-Fourteen Filipino arcade games on a small 2D browser engine with no dependencies. The menus and callouts are in
+Fifteen Filipino arcade games on a small 2D browser engine with no dependencies. The menus and callouts are in
 Tagalog and light Taglish.
 
+- **Trompo**: battling tops at the plaza. Wind the string, throw, and ram the others out of the ring before your spin dies.
 - **Piko**: hopscotch in the alley. Toss your pamato into the box, then hop the court and back without touching a line.
 - **Luksong Baka**: Filipino leapfrog. Leap, push off the baka's back, and watch it stand taller every round.
 - **Chinese Garter**: hop over the garter on the beat as it climbs from the knees to hands-up.
@@ -38,6 +39,28 @@ Open `index.html` in a browser and pick a game. You can also open a game's own p
 
 In every game, P or Esc pauses (so does losing window focus), M mutes, and V turns the 9:16 reel frame
 on or off.
+
+### Trompo
+
+Spinning tops in a chalk ring (**bilog**). Wind the string, throw your top in, then ram the others over the line. Your spin
+(**IKOT**, the big bar) is your life: it runs down all the time, every clack costs some, and every rival out wins some back.
+
+| Do this | When | Keys | Mouse / touch |
+| --- | --- | --- | --- |
+| Hold, then let go (throw) | Let go with the needle in the green for **SWAK!**, a full spin. Too short is weak, too long and the string slackens | Space or Enter | Hold and let go anywhere |
+| Aim | While you wind | A / D or left / right | Slide sideways while holding |
+| Steer | All through the battle | WASD or arrows | Hold and drag |
+| **BANGGA** (ram) | When the arrow at your top is bright; costs a little spin | Space or Enter, the way you steer or at the nearest rival | Tap where you want to go |
+
+- A rival over the chalk is **LABAS!** Two or more in quick succession are **DOBLE!**, **TRIPLE!** and up, for many times the points.
+- Sliding onto the chalk yourself is **DELIKADO!** Time slows; steer back in for a **LIGTAS!** bonus.
+- You lose a buhay when you are knocked out, or when your spin runs out (**PATAY!**). The rivals still in the ring stay there for your next throw.
+- Three rings cleared in a row without losing a top bring back a lost buhay.
+- Later rings are smaller and fuller: quick tops, heavy ones that take several hits, gold ones worth 500, cans that everything
+  bounces off, and a floor that leans. Spin drains faster all the while, and much faster after 3:00.
+
+It is played in the `plaza` scene at `hapon` (late afternoon), with a sorbetes cart, crates of Kilig Kola and a cat in front of the old church.
+Spin, throw, collisions, ring, rivals, lives, the scene and all the words are in `games/trompo/config.js`; the collision rules are in `physics.js`.
 
 ### Piko
 
@@ -425,7 +448,7 @@ Only the look changes. A game with no `scene` line keeps the street it has alway
 > slogan, mascot, party or candidate, or a name spelled almost like one, because the videos are posted publicly. Check a new
 > name with a quick web search first. If in doubt, invent something sillier.
 
-Set now: **Piko** in the eskinita at umaga, **Luksong Baka** in the covered court at tanghali, **Sipa** at the plaza at hapon, **Luksong Tinik** in the probinsya
+Set now: **Trompo** at the plaza at hapon, **Piko** in the eskinita at umaga, **Luksong Baka** in the covered court at tanghali, **Sipa** at the plaza at hapon, **Luksong Tinik** in the probinsya
 at umaga, and **Tumba Lata** in an eskinita on a
 rainy night. To try a look first, add it to the address as setting / time / props / signs:
 `games/chinese-garter/index.html?scene=palengke/tanghali/fishball,buko/barangay,kilig,load`.
@@ -445,7 +468,7 @@ in `engine/props.js`, and a new sign is an entry in `KARATULA` in `engine/scener
 
 ## Sound
 
-Every sound is made in the browser with WebAudio; there are no sound files. All fourteen games share one library of
+Every sound is made in the browser with WebAudio; there are no sound files. All fifteen games share one library of
 effects (`engine/sfx.js`), so a near miss, a coin or a game over sounds the same everywhere. **M** mutes everything.
 
 **Change the volume** in `engine/sfx-config.js`, then reload the game:
@@ -455,7 +478,7 @@ effects (`engine/sfx.js`), so a near miss, a coin or a game over sounds the same
 - To hear one sound by itself, open a game, click once, and type `DA.sfx.near()` in the browser console.
 
 **Tagalog voice callouts (ready, but no recordings yet).** The games already call `DA.sfx.voice('lusot')`,
-`'agaw'`, `'huli'`, `'tumba'`, `'salo'`, `'labas'`, `'doble'`, `'nakita'`, `'taaskamay'` and others at the right moments. Without a recording nothing extra plays. To add one:
+`'agaw'`, `'huli'`, `'tumba'`, `'salo'`, `'labas'`, `'doble'`, `'patay'`, `'nakita'`, `'taaskamay'` and others at the right moments. Without a recording nothing extra plays. To add one:
 
 1. Make a folder named `voices` next to `games` and put your recording in it, for example `voices/lusot.mp3`.
 2. In `engine/sfx-config.js`, under `voices`, change `lusot: null` to `lusot: 'lusot.mp3'`.
@@ -490,6 +513,7 @@ node record.js --game taguan --seed sim11 --start 177.21
 node record.js --game chinese-garter --seed sim52 --start 86.98
 node record.js --game luksong-baka --seed sim56 --start 91.06
 node record.js --game piko --seed sim7 --start 167.93
+node record.js --game trompo --seed sim31 --start 148.37
 node record.js --game sipa --seed sim32 --start 62 --seconds 30 --out scenery-demo
 node record.js --game luksong-baka --seed sim11 --start 18 --seconds 30 --out props-pack-demo
 ```
@@ -509,7 +533,8 @@ records Holen (`demo/holen-demo.mp4`, about 90 MB, full of doubles and triples a
 (`demo/taguan-demo.mp4`, about 88 MB, late rounds with many last-second saves). The twelfth records Chinese Garter
 (`demo/chinese-garter-demo.mp4`, about 91 MB, the climb from LEEG to TAAS-KAMAY and the last sabit). The thirteenth records Luksong Baka
 (`demo/luksong-baka-demo.mp4`, about 90 MB, the climb through BABA to TAYO and the last bagsak). The fourteenth records Piko
-(`demo/piko-demo.mp4`, about 90 MB, the far boxes, LANGIT and the last fault). The last two are 30-second looks at
+(`demo/piko-demo.mp4`, about 90 MB, the far boxes, LANGIT and the last fault). The fifteenth records Trompo
+(`demo/trompo-demo.mp4`, about 90 MB, crowded late rings with four doubles, past 3:00 and to the final totals). The last two are 30-second looks at
 the scenery: Sipa in its plaza (`demo/scenery-demo.mp4`), and the food and signs around Luksong Baka's court
 (`demo/props-pack-demo.mp4`). All the clips are bot footage with the
 game's own sound.
@@ -563,6 +588,7 @@ prints how long each lasted. Use it after changing a game's `config.js`. Results
 
 | Game | Runs | Shortest to longest | Median | Reached 3:00 |
 | --- | --- | --- | --- | --- |
+| Trompo | 60 | 2:09 to 3:32 | 3:03 | 37 of 60 |
 | Piko | 60 | 1:24 to 3:40 | 3:00 | 29 of 60 |
 | Luksong Baka | 60 | 2:05 to 3:37 | 3:05 | 34 of 60 |
 | Chinese Garter | 60 | 1:36 to 3:34 | 3:04 | 34 of 60 |
@@ -621,6 +647,7 @@ games/
   games.js               list of games shown in the launcher
   covers.js              the launcher's card pictures, drawn in code
   wika.js                menu words and menus shared by every game
+  trompo/                same file layout as below, plus physics.js
   piko/                  same file layout as below
   luksong-baka/          same file layout as below
   chinese-garter/        same file layout as below

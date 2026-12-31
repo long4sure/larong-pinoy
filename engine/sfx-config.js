@@ -22,6 +22,8 @@
       step: 1, dash: 1, whoosh: 1, pass: 1, lunge: 1, jump: 1, land: 1, slide: 1, tuck: 1, kaluskos: 1, sipol: 1, miyaw: 1, charge: 1, ready: 1, brake: 1, engine: 1,
       // Hitting and throwing
       shot: 1, hit: 1, kill: 1, boom: 1, bossHit: 1, zap: 1, pulse: 1, throw: 1, tumble: 1, clink: 1, tulak: 1, lagapak: 1, pamato: 1, hop: 1, tapak: 1, sipa: 1, flick: 1, clack: 1, pok: 1, twang: 1, unat: 1, thud: 1, splash: 1,
+      // Trompo: winding, the throw, the hum, wood on wood, the last ticks, toppling
+      ikid: 1, itsa: 1, spin: 1, banga: 1, gewang: 1, tumba: 1,
       // Tindahan and street
       pop: 1, ask: 1, horn: 1, shutter: 1, raise: 1,
     },
@@ -38,9 +40,10 @@
       agaw: null,    // you touch their base (Agawan Base)
       tumba: null,   // the cans fall (Tumba Lata)
       sablay: null,  // you clip the tinik (Luksong Tinik), or knock nothing out (Holen)
-      labas: null,   // a marble leaves the ring (Holen)
-      doble: null,   // two in one flick (Holen)
-      triple: null,  // three (Holen)
+      labas: null,   // a marble (Holen) or a top (Trompo) leaves the ring
+      patay: null,   // your top stops spinning (Trompo)
+      doble: null,   // two in one flick (Holen), two in a row (Trompo)
+      triple: null,  // three (Holen, Trompo)
       nakita: null,    // you find someone (Taguan)
       nakatakas: null, // someone touches the base (Taguan)
       sakto: null,     // you tag them just before the base (Taguan)
@@ -52,7 +55,7 @@
       pabili: null,  // a rush starts (Sari-sari Tindera)
       lebel: null,   // level up (Gabi ng Aswang)
       salo: null,    // a save just off the ground (Sipa)
-      delikado: null, // the sipa is about to land (Sipa); you teeter on one foot (Piko)
+      delikado: null, // the sipa is about to land (Sipa); you teeter on one foot (Piko) or on the chalk (Trompo)
       bagsak: null,  // it did (Sipa); you fall off the baka (Luksong Baka)
       lampas: null,  // a clean vault (Luksong Baka); home from the court (Piko)
       pasok: null, sayang: null, tapak: null, // the pamato is in, it is not, a foot on the line (Piko)

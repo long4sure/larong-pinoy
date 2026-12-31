@@ -143,6 +143,17 @@
     hop: { gap: 0.05, big: true, make: (o) => { const k = climb(o.step || 0); return [N(1300, 420, 0.05, 'lowpass', 0.4), T(165, 78, 0.07, 'sine', 0.32), ...(o.two ? [N(1500, 480, 0.05, 'lowpass', 0.3, 0.035), T(140, 70, 0.07, 'sine', 0.24, 0.035)] : []), T(up(440, k), up(440, k), 0.11, 'triangle', 0.15, 0.012), ...(o.good ? [T(up(880, k), up(880, k), 0.16, 'sine', 0.1, 0.02)] : [])]; } },
     /** A foot on the line: a flat slap, a scuff, two sour notes. */
     tapak: { gap: 0.3, big: true, make: () => [N(2200, 420, 0.09, 'lowpass', 0.48), T(150, 55, 0.14, 'sine', 0.42), N(2900, 1500, 0.16, 'bandpass', 0.2, 0.05), T(233, 220, 0.12, 'square', 0.08, 0.05), T(165, 139, 0.26, 'square', 0.09, 0.17)] },
+    /** String going round a top, tighter and tighter. o.power 0..1. */
+    ikid: { gap: 0.05, make: (o) => { const k = o.power || 0; return [N(1500 + 2200 * k, 2300 + 2600 * k, 0.035, 'bandpass', 0.2, 0, 3), T(150 + 330 * k, 190 + 390 * k, 0.07, 'sawtooth', 0.05 + 0.03 * k), T(300 + 660 * k, 340 + 760 * k, 0.05, 'triangle', 0.08)]; } },
+    /** The throw: string zips off, the top hums away. o.power 0..1. */
+    itsa: { gap: 0.2, big: true, make: (o) => { const k = o.power === undefined ? 0.7 : o.power; return [N(700, 3600 + 2600 * k, 0.26, 'bandpass', 0.34 + 0.2 * k), N(5200, 1500, 0.09, 'highpass', 0.16), T(180, 420 + 420 * k, 0.24, 'sawtooth', 0.09), T(360, 840 + 700 * k, 0.2, 'triangle', 0.14)]; } },
+    /** BANGGA: hard wood on hard wood. o.power 0..1 = how hard. */
+    banga: { gap: 0.03, vary: true, big: true, make: (o) => { const k = 0.25 + 0.75 * (o.power === undefined ? 0.6 : o.power); return [
+      N(4600, 1900, 0.022, 'bandpass', 0.5 * k, 0, 1.2), T(1420, 1120, 0.045, 'triangle', 0.34 * k), T(2150, 1980, 0.03, 'square', 0.05 * k), T(760, 540, 0.06, 'triangle', 0.22 * k), ...(k > 0.6 ? [T(190, 62, 0.13, 'sine', 0.42 * k), N(1500, 300, 0.08, 'lowpass', 0.24 * k)] : [])]; } },
+    /** A dying top ticks on the floor. o.power 0..1 = how nearly gone, lower and duller. */
+    gewang: { gap: 0.08, big: true, make: (o) => { const f = 560 - 260 * (o.power || 0); return [N(2300, 900, 0.02, 'bandpass', 0.26), T(f, f * 0.8, 0.045, 'triangle', 0.24), T(f * 0.75, f * 0.6, 0.04, 'triangle', 0.12, 0.05)]; } },
+    /** It topples and rattles to a stop. o.power 0..1. */
+    tumba: { gap: 0.12, big: true, make: (o) => { const k = o.power === undefined ? 1 : o.power; return [0, 0.11, 0.2, 0.27, 0.32, 0.36].flatMap((d, i) => [N(1900 - i * 150, 600, 0.03, 'bandpass', 0.4 * k * Math.pow(0.8, i), d), T(430 - i * 24, 250, 0.05, 'triangle', 0.3 * k * Math.pow(0.8, i), d)]); } },
     thud: { gap: 0.15, big: true, make: () => [T(125, 36, 0.22, 'sine', 0.48), N(700, 160, 0.16, 'lowpass', 0.38), T(320, 210, 0.05, 'square', 0.05)] },
     splash: { gap: 0.15, big: true, make: () => [N(3200, 700, 0.4, 'bandpass', 0.42), N(6200, 2500, 0.26, 'highpass', 0.12, 0.05), T(120, 45, 0.16, 'sine', 0.3)] },
 
@@ -161,7 +172,7 @@
     success: 1.1, levelup: 1.2, agaw: 1.4, fanfare: 0.9, tag: 2, hurt: 1.8, crash: 1.3, fail: 0.9, buzzer: 2.2, alert: 1.4, rush: 1.5, siren: 0.7,
     step: 2, dash: 3, whoosh: 3.6, pass: 2.7, lunge: 3.1, jump: 1.5, land: 1.2, slide: 2.3, tuck: 2.2, charge: 2.3, ready: 1.3, brake: 3.3, shot: 2.3,
     hit: 3, kill: 2.6, bossHit: 2.4, zap: 3.6, pulse: 0.9, throw: 2.6, tumble: 2.3, clink: 2.6, kaba: 0.72, kaluskos: 2.2, kita: 1.5, takas: 0.85, sipol: 1.3, miyaw: 1.2, flick: 2.8, clack: 3.4, pok: 1.8, twang: 3, unat: 2.8, sabit: 0.85, sablay: 0.75, sipa: 1.5, delikado: 1.4, thud: 1.5, splash: 1.9, pop: 1.6, ask: 1.1, horn: 2.2,
-    shutter: 0.7, raise: 1.2,
+    shutter: 0.7, raise: 1.2, ikid: 2.2, itsa: 1.6, banga: 2.6, gewang: 1.6, tumba: 1.3,
   };
   const TURN = [0, 1.4, -1.1, 0.6, -1.8, 2.1, -0.5]; // pitch changes for repeats, in semitones
 
@@ -217,6 +228,30 @@
       m.gain.gain.cancelScheduledValues(now);
       set(m.gain.gain, 0.025 * K.master * (K.volumes.engine === undefined ? 1 : K.volumes.engine));
       m.gain.gain.setTargetAtTime(0, now + 0.2, 0.09);
+    }
+
+    /** Hum of a spinning top; call every frame with the spin left, 0..1. Pitch and loudness follow it, and it trembles when
+     * nearly spent. Fades out by itself when the calls stop. */
+    spin(level) {
+      if (this.onPlay) this.onPlay('spin', level);
+      const ctx = this.audio.ctx, K = DA.sfxConfig;
+      if (!ctx || ctx.state !== 'running') return;
+      const now = ctx.currentTime, k = DA.clamp(level, 0, 1);
+      if (!this.top) {
+        const gain = ctx.createGain(), low = ctx.createBiquadFilter(), a = ctx.createOscillator(), b = ctx.createOscillator(), c = ctx.createOscillator(), soft = ctx.createGain();
+        a.type = 'triangle'; b.type = 'sawtooth'; c.type = 'sine'; low.type = 'lowpass'; gain.gain.value = 0; soft.gain.value = 0.35;
+        a.connect(low); b.connect(soft).connect(low); c.connect(low); low.connect(gain).connect(this.audio.master);
+        a.start(); b.start(); c.start();
+        this.top = { gain, low, a, b, c, at: -1 };
+      }
+      const m = this.top;
+      if (now - m.at < 0.04) return;
+      m.at = now;
+      const weak = DA.clamp(1 - k * 3, 0, 1), f = (92 + 210 * k) * (1 + 0.09 * weak * Math.sin(now * (9 + 14 * k))), set = (param, v) => param.setTargetAtTime(v, now, 0.06);
+      set(m.a.frequency, f); set(m.b.frequency, f * 1.006); set(m.c.frequency, f * 2.01); set(m.low.frequency, 340 + 1500 * k);
+      m.gain.gain.cancelScheduledValues(now);
+      set(m.gain.gain, (0.02 + 0.035 * k) * (1 - 0.5 * weak * (0.5 + 0.5 * Math.sin(now * 17))) * K.master * (K.volumes.spin === undefined ? 1 : K.volumes.spin));
+      m.gain.gain.setTargetAtTime(0, now + 0.18, 0.09);
     }
 
     /* ==== VOICE HOOK: the one place that plays recorded Tagalog callouts ========================

@@ -177,6 +177,22 @@
       g.fillStyle = 'rgba(255,246,200,0.34)'; g.beginPath(); g.moveTo(196, 262); g.lineTo(470, 170); g.lineTo(480, 300); g.closePath(); g.fill();
       bata(g, 150, 338, 1.5, '#ffd23f', '#e63946', [-32, -40, 42, -56], [-20, 0, 18, 0]); rect(g, '#2a1a14', 208, 246, 34, 18, 4); rect(g, '#e63946', 211, 249, 22, 12, 3); rect(g, '#fff3b8', 233, 247, 8, 16, 2);
     },
+    trompo(g) {
+      sky(g, '#e8743b', '#ffb35c', '#ffe9b0');
+      oval(g, 520, 74, 44, 44, '#fff3c0'); palm(g, 604, 176, 0.75, '#4f7a3a');
+      rect(g, '#d99a5c', 210, 70, 220, 90); shape(g, '#d99a5c', 210, 72, 320, 10, 430, 72); for (const x of [176, 414]) { rect(g, '#c98748', x, 34, 50, 126); shape(g, '#a85a34', x - 6, 36, x + 25, 4, x + 56, 36); oval(g, x + 25, 66, 10, 14, '#5b3020'); } rect(g, '#7a3d22', 298, 104, 44, 56, 20); oval(g, 320, 66, 14, 14, '#ffe9b0'); // simbahan
+      rect(g, '#d8a874', 0, 156, 640, 204); banderitas(g, 4, 20);
+      g.lineWidth = 20; g.strokeStyle = '#6e3f28'; g.beginPath(); g.ellipse(352, 276, 246, 88, 0, 0, DA.TAU); g.fillStyle = '#b5764a'; g.fill(); g.stroke(); g.lineWidth = 9; g.strokeStyle = '#fffdf2'; g.stroke();
+      bata(g, 74, 330, 1.25, '#ffd23f', '#e63946', [-34, -44, 44, -84], [-18, 0, 18, 0]);
+      const top = (x, y, k, c, s, tilt) => { // nail at x,y
+        oval(g, x + 8 * k, y + 2, 46 * k, 15 * k, 'rgba(50,20,10,0.4)'); g.save(); g.translate(x, y); g.rotate(tilt); g.scale(k, k);
+        rect(g, '#2a1a14', -5, -24, 10, 26, 4); rect(g, '#d5dbe2', -2, -20, 4, 20); g.beginPath(); g.moveTo(-54, -70); g.bezierCurveTo(-52, -40, -18, -32, -9, -16); g.lineTo(9, -16); g.bezierCurveTo(18, -32, 52, -40, 54, -70); g.closePath(); g.fillStyle = c; g.fill(); g.strokeStyle = '#2a1a14'; g.lineWidth = 7; g.lineJoin = 'round'; g.stroke();
+        oval(g, 0, -72, 57, 35, '#2a1a14'); oval(g, 0, -72, 51, 30, c); g.strokeStyle = s; g.lineWidth = 11; g.beginPath(); g.ellipse(0, -72, 38, 21, 0, 0, DA.TAU); g.stroke(); g.lineWidth = 6; g.strokeStyle = '#ffffff'; g.beginPath(); g.ellipse(0, -72, 45, 26, 0, 3.5, 4.9); g.stroke(); oval(g, 0, -72, 11, 7, '#e2b277'); g.restore();
+      };
+      line(g, '#ffffff99', 9, 176, 306, 226, 298); line(g, '#ffffff99', 6, 186, 282, 230, 278); line(g, '#ffffffaa', 9, 548, 214, 512, 236);
+      top(574, 216, 0.72, '#3aa655', '#ffd23f', 0.75); top(400, 300, 1.14, '#2a7de0', '#ffffff', 0.24); top(284, 320, 1.3, '#e63946', '#ffd23f', -0.12);
+      for (let i = 0; i < 10; i++) { const a = (i / 10) * DA.TAU; line(g, i % 2 ? '#ffffff' : '#ffd23f', 7, 346 + Math.cos(a) * 20, 226 + Math.sin(a) * 18, 346 + Math.cos(a) * 52, 226 + Math.sin(a) * 44); }
+    },
     holen(g) {
       sky(g, '#2f9df0', '#8fd4ff', '#fff0c4');
       oval(g, 566, 60, 30, 30, '#fff3a8'); for (const [x, y] of [[84, 58], [118, 50], [152, 60]]) oval(g, x, y, 34, 16, '#ffffff');

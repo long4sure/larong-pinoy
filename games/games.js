@@ -2,6 +2,13 @@
  * id = folder name inside /games. The card picture is drawn in covers.js. */
 window.DA_GAMES = [
   {
+    id: 'trompo',
+    title: 'Trompo',
+    blurb: 'Ikiran, ihagis, at banggain sila palabas ng bilog bago maubos ang ikot mo!',
+    kontrol: 'Pindutin nang matagal at bitawan sa berde para ihagis; hilahin o WASD / arrows para umandar; tapik o Space para bumangga',
+    colors: ['#e63946', '#ffd23f', '#2a7de0', '#b5764a', '#7dff8a'],
+  },
+  {
     id: 'piko',
     title: 'Piko',
     blurb: 'Ihagis ang pamato sa kahon, tapos lundagin hanggang langit. Wag tatapak sa linya!',

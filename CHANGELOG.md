@@ -25,6 +25,9 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ### Added
 
+- Trompo, the fifteenth game: wind the string, throw your top into the bilog, and ram the others out before your spin dies.
+  Tops clack, wobble and topple; it has its own sounds (winding, throw, a hum that follows the spin, wood on wood) and is
+  played at the plaza in the late afternoon.
 - Animated trailer system in `tools/trailer/`: a timeline of beats in one config file, live gameplay clips, its own music,
   Tagalog subtitles, and a slot for a recorded voice in every beat. `record.js --trailer` saves it with sound.
 - The 64-second Tara Laro brand trailer, ready for a voice-over.
