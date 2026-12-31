@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="tl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Trailer - Tara Laro</title>
+<link rel="icon" href="../../brand/out/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../../brand/out/favicon.png">
+<style>
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+  body { display: grid; place-items: center; }
+  canvas { display: block; user-select: none; -webkit-user-select: none; }
+</style>
+</head>
+<body>
+<canvas id="game" aria-label="Trailer ng Tara Laro"></canvas>
+<!-- The engine and the shared scenery, exactly as the games use them -->
+<script src="../../engine/core.js"></script>
+<script src="../../engine/rng.js"></script>
+<script src="../../engine/loop.js"></script>
+<script src="../../engine/input.js"></script>
+<script src="../../engine/entities.js"></script>
+<script src="../../engine/collision.js"></script>
+<script src="../../engine/spawner.js"></script>
+<script src="../../engine/ui.js"></script>
+<script src="../../engine/particles.js"></script>
+<script src="../../engine/camera.js"></script>
+<script src="../../engine/warpgrid.js"></script>
+<script src="../../engine/audio.js"></script>
+<script src="../../engine/sfx-config.js"></script>
+<script src="../../engine/sfx.js"></script>
+<script src="../../engine/scenes.js"></script>
+<script src="../../engine/app.js"></script>
+<script src="../../engine/timeofday.js"></script>
+<script src="../../engine/scenery.js"></script>
+<script src="../../engine/props.js"></script>
+<script src="../../games/wika.js"></script>
+<!-- The trailer. It loads its config (?config=trailer-config) and the games that config shows. -->
+<script src="footage.js"></script>
+<script src="music.js"></script>
+<script src="look.js"></script>
+<script src="trailer.js"></script>
+</body>
+</html>

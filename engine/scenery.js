@@ -4,7 +4,8 @@
  * No scene line: the game keeps drawing its own street, untouched.
  * Everything here is background. It is painted once per light into cached sheets, uses only its own fixed-seed
  * random numbers, and is a pure function of the clock it is given, so it can never change a run.
- * Try a look without editing anything: index.html?scene=palengke/umaga/taho,cat */
+ * `signs` hangs parody signs and tarps in the backdrop (KARATULA, below).
+ * Try a look without editing anything: index.html?scene=palengke/umaga/taho,cat/labada,kilig */
 (function (DA) {
   'use strict';
   const TAU = Math.PI * 2, INK = '#33211c', TOD = () => DA.timeofday;
@@ -107,6 +108,73 @@
   const tao = (g, x, y, shirt, skin, cap) => { rr(g, x - 17, y - 34, 34, 40, 10, shirt, 3); oval(g, x, y - 48, 16, 16, skin, 3); g.fillStyle = cap || '#231510'; g.beginPath(); g.arc(x, y - 51, 16, Math.PI, 0); g.fill(); oval(g, x - 6, y - 46, 2, 3, INK); oval(g, x + 6, y - 46, 2, 3, INK); seg(g, INK, 2, x - 4, y - 39, x, y - 37, x + 4, y - 39); };
   const SKIN = ['#b9783f', '#a5672f', '#c98f62', '#8f5528'];
   const speck = (g, r, n, light, dark) => { for (let i = 0; i < n; i++) { g.fillStyle = r.chance(0.5) ? light : dark; g.fillRect(r.range(4, 410), r.range(4, 410), r.range(3, 9), r.range(3, 7)); } };
+
+  // ---- Signs -----------------------------------------------------------------------------------------
+  // SAFE PARODY ONLY. Every name here is invented. Never add a real company, product, logo, slogan, mascot, party or
+  // candidate, nor one spelled almost like it; if in doubt, make up something sillier. The videos made with these games are public.
+  const tarp = (g, w, h, c, trim) => { // hung by its corners, sagging a little
+    for (const s of [-1, 1]) for (const y of [-h / 2 + 4, h / 2 - 4]) seg(g, '#e8e2d4', 2.5, s * (w / 2 - 5), y, s * (w / 2 + 13), y + (y < 0 ? -13 : 9));
+    g.beginPath(); g.moveTo(-w / 2, -h / 2); g.quadraticCurveTo(0, -h / 2 + 7, w / 2, -h / 2); g.lineTo(w / 2, h / 2); g.quadraticCurveTo(0, h / 2 + 7, -w / 2, h / 2); g.closePath(); g.fillStyle = c; g.fill(); ink(g, 4);
+    g.save(); g.clip(); g.fillStyle = trim; g.fillRect(-w / 2, h / 2 - 9, w, 20); g.fillStyle = 'rgba(255,255,255,0.13)'; for (const x of [-w * 0.3, w * 0.18]) shape(g, [x, -h, x + 22, -h, x + 4, h, x - 18, h], 'rgba(255,255,255,0.13)', 0); g.restore();
+  };
+  const board = (g, w, h, c, trim) => { rr(g, -w / 2, -h / 2, w, h, 7, trim, 4.5); rr(g, -w / 2 + 6, -h / 2 + 6, w - 12, h - 12, 4, c, 0); };
+  const mukha = (g, x, y, r, skin, hair) => { oval(g, x, y, r, r, skin, 2.2); g.fillStyle = hair; g.beginPath(); g.arc(x, y - r * 0.15, r, Math.PI, 0); g.fill(); for (const s of [-1, 1]) oval(g, x + s * r * 0.36, y + 1, 1.5, 2, INK); g.beginPath(); g.arc(x, y + r * 0.3, r * 0.45, 0, Math.PI); g.closePath(); g.fillStyle = '#ffffff'; g.fill(); ink(g, 1.6); };
+  /** kind says where it goes: a board over a shop, a tarp overhead, or something low on a wall. */
+  const KARATULA = {
+    'aling-nena': { kind: 'board', w: 250, h: 66, draw(g) { board(g, 250, 66, '#ffe28a', '#3aa655'); label(g, 'ALING NENA STORE', 0, -9, 224, 5, '#c4343f'); label(g, 'UTANG? BUKAS NA LANG', 0, 17, 200, 2.7, '#2a5a3a'); } },
+    'mang-berto': { kind: 'board', w: 256, h: 66, draw(g) { board(g, 256, 66, '#dff3ff', '#2a6fc0'); label(g, 'TINDAHAN NI MANG BERTO', 0, -8, 232, 4.6, '#24406b'); label(g, 'SARI-SARI AT KWENTUHAN', 0, 17, 200, 2.7, '#c4553f'); } },
+    bubuyum: { kind: 'board', w: 256, h: 104, draw(g) { // fried chicken by a bubuyog in a salakot
+      board(g, 256, 82, '#157a80', '#ffd23f'); label(g, 'BUBUYUM', 36, -11, 144, 6.6, '#ffe45a'); label(g, 'PRITONG MANOK, BZZZ!', 36, 18, 144, 2.6, '#ffffff');
+      for (const [x, y, a] of [[-102, -12, -0.7], [-62, -12, 0.7]]) { g.save(); g.translate(x, y); g.rotate(a); g.beginPath(); g.ellipse(0, -8, 9, 18, 0, 0, TAU); g.fillStyle = '#dff6ff'; g.fill(); ink(g, 2.5); g.restore(); }
+      oval(g, -82, 10, 23, 26, '#ffc21a', 3.5); g.save(); g.beginPath(); g.ellipse(-82, 10, 21, 24, 0, 0, TAU); g.clip(); g.fillStyle = '#3a2a20'; g.fillRect(-106, 10, 50, 7); g.fillRect(-106, 23, 50, 7); g.restore();
+      for (const s of [-1, 1]) oval(g, -82 + s * 8, -3, 3, 4, INK); g.beginPath(); g.arc(-82, 2, 6, 0.2, Math.PI - 0.2); g.strokeStyle = INK; g.lineWidth = 2.4; g.stroke(); shape(g, [-112, -13, -82, -40, -52, -13], '#d9b06a', 3.5);
+    }, lit(g) { DA.glow(g, 0, 0, 170, '#ffe9a0', 0.4); } },
+    '8-12': { kind: 'board', w: 220, h: 66, draw(g) { board(g, 220, 66, '#5a2f9a', '#ffffff'); label(g, '8-12', -50, 1, 92, 8, '#ffd23f'); label(g, 'MINI-MINI MART', 52, -15, 92, 2.8, '#ffffff'); label(g, 'BUKAS', 52, 3, 90, 2.4, '#d9c8ff'); label(g, 'HANGGANG ANTOK', 52, 18, 90, 2.4, '#d9c8ff'); }, lit(g) { DA.glow(g, 0, 0, 150, '#e6d8ff', 0.5); } },
+    kilig: { kind: 'tarp', w: 240, h: 84, draw(g) { tarp(g, 230, 62, '#e0559a', '#5a2a7a'); label(g, 'KILIG KOLA', 22, -9, 160, 5.4, '#ffffff'); label(g, 'LASANG UNANG CRUSH', 22, 12, 160, 2.6, '#ffe28a'); rr(g, -94, -14, 20, 36, 6, '#5a2a7a', 2.8); rr(g, -89, -27, 10, 15, 3, '#5a2a7a', 2.5); oval(g, -84, -27, 6, 3, '#ffd23f', 2); shape(g, [-84, 12, -91, 3, -88, -2, -84, 1, -80, -2, -77, 3], '#ff9ac8', 0); } },
+    teleponggoy: { kind: 'tarp', w: 250, h: 84, draw(g) { // a phone company run by an unggoy
+      tarp(g, 240, 62, '#ffb03a', '#7a4a1c'); label(g, 'TELEPONGGOY', 24, -9, 166, 4.8, '#5a2f14'); label(g, 'LIBRE TEXT, PAG MAY SIGNAL', 24, 12, 170, 2.5, '#5a2f14');
+      for (const s of [-1, 1]) oval(g, -90 + s * 18, -4, 7, 8, '#c9905a', 2.5); oval(g, -90, -4, 17, 17, '#7a4a2c', 3); oval(g, -90, 2, 12, 10, '#e8c092', 0); for (const s of [-1, 1]) oval(g, -90 + s * 5, -4, 2, 2.8, INK); g.beginPath(); g.arc(-90, 3, 5, 0.2, Math.PI - 0.2); g.strokeStyle = INK; g.lineWidth = 2; g.stroke(); rr(g, -76, -12, 9, 18, 2, '#2b2b38', 2);
+    } },
+    barangay: { kind: 'tarp', w: 250, h: 84, draw(g) { tarp(g, 240, 62, '#fffdf2', '#2a6fc0'); label(g, 'BARANGAY MASAYA', 22, -9, 176, 4.6, '#24406b'); label(g, 'TULOY PO KAYO!', 22, 12, 150, 2.8, '#c4343f'); oval(g, -92, -4, 19, 19, '#3aa655', 3); oval(g, -92, -4, 12, 12, '#ffd23f', 2); for (const s of [-1, 1]) oval(g, -92 + s * 4, -7, 1.6, 2.2, INK); g.beginPath(); g.arc(-92, -4, 6, 0.2, Math.PI - 0.2); g.strokeStyle = INK; g.lineWidth = 2; g.stroke(); } },
+    liga: { kind: 'tarp', w: 250, h: 84, draw(g) { tarp(g, 240, 62, '#24406b', '#ff8c1a'); label(g, 'LIGA NG BARANGAY', 22, -9, 178, 4.6, '#ffffff'); label(g, 'FINALS MAMAYA, PAG NAGISING', 22, 12, 176, 2.5, '#ffd23f'); oval(g, -92, -4, 18, 18, '#ff8c1a', 3); seg(g, INK, 2.2, -110, -4, -74, -4); seg(g, INK, 2.2, -92, -22, -92, 14); for (const s of [-1, 1]) { g.beginPath(); g.arc(-92 + s * 22, -4, 15, s > 0 ? Math.PI - 0.9 : -0.9, s > 0 ? Math.PI + 0.9 : 0.9); g.strokeStyle = INK; g.lineWidth = 2.2; g.stroke(); } } },
+    court: { kind: 'tarp', w: 250, h: 84, draw(g) { tarp(g, 240, 62, '#c4553f', '#ffffff'); label(g, 'COURT NG BAYAN', 22, -9, 176, 4.8, '#ffffff'); label(g, 'BAWAL ANG PIKON', 22, 12, 150, 2.8, '#ffe28a'); rr(g, -112, -22, 40, 28, 2, '#ffffff', 2.8); rr(g, -99, -10, 14, 11, 0, 'rgba(255,255,255,0)', 2); seg(g, '#ff8c1a', 4, -102, 5, -82, 5); for (let i = 0; i < 3; i++) seg(g, '#ffffff', 2, -100 + i * 8, 7, -97 + i * 5, 18); } },
+    load: { kind: 'wall', w: 110, h: 62, draw(g) { rr(g, -52, -28, 104, 56, 4, '#dfffd0', 3.5); label(g, 'MAY LOAD DITO', 0, -11, 92, 3, '#1c6a3a'); label(g, 'PREPAID', 0, 11, 80, 3.4, '#c4343f'); } },
+    labada: { kind: 'wall', w: 116, h: 66, draw(g) { rr(g, -55, -30, 110, 60, 4, '#d6f0ff', 3.5); label(g, 'LABADA', 12, -11, 72, 3.6, '#2a5fae'); label(g, '20/KILO', 12, 12, 72, 3.4, '#c4343f'); at(g, -39, -12, 0.42, (q) => damit(q, -17, -10, '#ff86bd')); } },
+    yelo: { kind: 'wall', w: 110, h: 56, draw(g) { rr(g, -52, -25, 104, 50, 4, '#ffffff', 3.5); label(g, 'ICE DITO', 17, 0, 58, 3.8, '#1c7aa8'); shape(g, [-44, -8, -32, -15, -20, -8, -20, 8, -32, 15, -44, 8], '#a6e4f8', 2.6); seg(g, '#ffffff', 2.6, -40, -5, -32, -1, -24, -5); } },
+    ihi: { kind: 'wall', w: 150, h: 66, draw(g) { rr(g, -70, -29, 140, 58, 12, 'rgba(255,253,242,0.92)', 0); label(g, 'BAWAL UMIHI DITO', 0, -9, 126, 3.6, '#d02a2a'); label(g, 'MULTA: 1 PANDESAL', 0, 14, 116, 2.5, '#5a3a2a'); } },
+    halalan: { kind: 'wall', w: 180, h: 80, draw(g) { // left over from the last election, nobody took them down
+      [['PANGAKO', 'KAPITAN', '#ffd23f', '#2a6fc0', -0.04], ['KAWAY', 'KAGAWAD', '#8fe06a', '#7b2f8f', 0.05], ['NGITI', 'KONSEHAL', '#ffb0d0', '#c4343f', -0.02]].forEach(([name, post, c, d, a], i) => { g.save(); g.translate(-56 + i * 56, 0); g.rotate(a); rr(g, -25, -34, 50, 68, 1, c, 2.6); mukha(g, 0, -14, 12, SKIN[i], i === 1 ? '#5a5a60' : '#231510'); label(g, name, 0, 10, 44, 2.6, d); label(g, post, 0, 23, 42, 2, INK); if (i === 1) shape(g, [25, 34, 25, 12, 6, 34], '#c9bfae', 0); g.restore(); });
+    } },
+  };
+  const LAPIT = { store: 'aling-nena', nena: 'aling-nena', berto: 'mang-berto', bee: 'bubuyum', konbini: '8-12', ice: 'yelo', labandera: 'labada', softdrinks: 'kilig', telco: 'teleponggoy', posters: 'halalan', eleksyon: 'halalan' }; // other names people may try
+  // Where signs go in each place, first come first served: [x, y of the middle, size]. A fourth value means it stands on its own posts.
+  // Places without shopfronts hang boards and tarps on the same poles, so those two share one list.
+  const poste2 = [366, -366, 700, -700, 1040, -1040].map((x) => [x, -180, 0.88, 1]);
+  const HARAP = { board: poste2, tarp: poste2, wall: [[196, -84, 0.62, 1], [-196, -84, 0.62, 1], [536, -84, 0.62, 1], [-536, -84, 0.62, 1], [876, -84, 0.62, 1]] };
+  const laro = [[-242, -268, 0.8], [270, -288, 0.8], [560, -288, 0.8], [-560, -288, 0.8], [830, -288, 0.8], [-830, -288, 0.8]];
+  const PWESTO = {
+    kanto: { board: [[190, -258, 1.25], [-162, -286, 1], [542, -286, 1], [-514, -286, 1]], tarp: [[-162, -208, 0.95], [542, -208, 0.95], [-514, -208, 0.95], [894, -208, 0.95], [-866, -208, 0.95]], wall: [[-232, -56, 0.85], [130, -34, 0.8], [470, -56, 0.85], [-586, -56, 0.85], [820, -56, 0.85]] },
+    palengke: { board: [[330, -520, 1], [-330, -520, 1], [620, -520, 1], [-620, -520, 1]], tarp: [[-150, -370, 0.9], [150, -370, 0.9], [-430, -370, 0.9], [430, -370, 0.9], [700, -370, 0.9]], wall: [[55, -46, 0.85], [475, -46, 0.85], [-575, -46, 0.85], [-365, -46, 0.85], [265, -46, 0.85]] },
+    eskinita: { board: [[212, -218, 0.86], [-216, -218, 0.86], [440, -218, 0.86], [-440, -218, 0.86]], tarp: [[260, -290, 0.86], [-320, -290, 0.86], [500, -290, 0.86], [-560, -290, 0.86], [740, -290, 0.86]], wall: [[-300, -52, 0.8], [325, -52, 0.76], [520, -52, 0.8], [-520, -52, 0.8], [-395, -52, 0.76]] },
+    'covered-court': { board: laro, tarp: laro, wall: [[380, -26, 0.66], [-380, -26, 0.66], [760, -26, 0.66], [-760, -26, 0.66], [0, -90, 0.66]] },
+  };
+  /** Tidies the list from a config and gives every sign its place. 'load@300' says where. */
+  const karatula = (list, name) => {
+    const spots = PWESTO[name] || HARAP, used = new Map(), out = [];
+    for (const raw of [].concat(list || [])) {
+      const [ask, x] = String(raw).split('@'), id = LAPIT[ask] || ask, K = KARATULA[id];
+      if (!K) { console.warn('scene sign not known: ' + ask + ' (use ' + Object.keys(KARATULA).join(', ') + ')'); continue; }
+      if (out.some((o) => o.id === id)) continue;
+      const own = x !== undefined && !isNaN(x), row = spots[K.kind], n = used.get(row) || 0, s = row[own ? 0 : n];
+      if (!s) { console.warn('no room left for scene sign: ' + ask); continue; }
+      if (!own) used.set(row, n + 1);
+      out.push({ id, x: own ? +x : s[0], y: s[1], k: s[2], posts: !!s[3] });
+    }
+    out.key = out.map((o) => o.id + '@' + o.x).join();
+    return out;
+  };
+  const isabit = (g, signs) => { for (const o of signs) { const K = KARATULA[o.id]; if (o.posts) for (const s of [-1, 1]) { const x = o.x + s * (K.w / 2 - 16) * o.k; seg(g, INK, 11, x, 2, x, o.y - K.h * 0.4 * o.k); seg(g, '#c9a05a', 6, x, 2, x, o.y - K.h * 0.4 * o.k); } at(g, o.x, o.y, o.k, K.draw); } };
+  const ilaw = (g, signs) => { for (const o of signs) if (KARATULA[o.id].lit) at(g, o.x, o.y, o.k, KARATULA[o.id].lit); };
 
   // ---- The places ----------------------------------------------------------------------------------
   // paint(g, w, h, L)       the still part, origin at the bottom centre, h tall
@@ -338,17 +406,20 @@
   for (const name of Object.keys(SETTINGS)) {
     const S = SETTINGS[name];
     /** Paints only the far backdrop, filling the box 0,0 - w,h; the ground starts at the bottom edge. */
-    S.drawBackground = (ctx, w, h, t, time) => {
-      const L = typeof time === 'object' && time ? time : TOD().get(time), box = Math.ceil(w / 40) * 40, tall = Math.round(h), key = name + box + 'x' + tall;
+    S.drawBackground = (ctx, w, h, t, time, signs = null) => {
+      const L = typeof time === 'object' && time ? time : TOD().get(time), box = Math.ceil(w / 40) * 40, tall = Math.round(h), key = name + box + 'x' + tall, near = !!S.paintFront; // signs are painted into the sheet nearest the viewer, once
+      const hung = signs && signs.length ? '#' + signs.key : '', back = hung && !near, front = hung && near;
       const still = (part, paint, lit) => sheet(key + part, L, box, tall, (g) => {
         g.save(); paint(g, box, tall, L); g.restore();
+        if (part.includes('#')) isabit(g, signs);
         if (L.mist) { const m = g.createLinearGradient(0, -tall, 0, 0); m.addColorStop(0, DA.rgba(L.haze, L.mist * 0.3)); m.addColorStop(1, DA.rgba(L.haze, L.mist)); g.save(); g.globalCompositeOperation = 'source-atop'; g.fillStyle = m; g.fillRect(-box / 2, -tall, box, tall); g.restore(); } // haze keeps the wall behind the game
       }, { res: RES, lit });
       ctx.save(); ctx.translate(w / 2, h);
       ulap(ctx, L, w, -tall * 0.68, t);
-      stamp(ctx, still('', S.paint, S.lit && ((g) => S.lit(g, box, tall, L))), 0, 0);
+      const glow = (on, lit) => ((lit || (on && L.night)) ? (g) => { if (lit) lit(g); if (on && L.night) ilaw(g, signs); } : null);
+      stamp(ctx, still(back ? hung : '', S.paint, glow(back, S.lit && ((g) => S.lit(g, box, tall, L)))), 0, 0);
       if (S.move) S.move(ctx, box, tall, t, L);
-      if (S.paintFront) stamp(ctx, still('+', S.paintFront, S.litFront && ((g) => S.litFront(g, box, L))), 0, 0);
+      if (S.paintFront) stamp(ctx, still('+' + (front ? hung : ''), S.paintFront, glow(front, S.litFront && ((g) => S.litFront(g, box, L)))), 0, 0);
       ctx.restore();
     };
     /** One cached tile of ground, 420 x 420. */
@@ -356,11 +427,11 @@
   }
 
   // ---- The hook ----------------------------------------------------------------------------------------
-  let forced; // ?scene=setting/time/prop,prop previews a look; ?scene=off shows a game's own street
+  let forced; // ?scene=setting/time/prop,prop/sign,sign previews a look; ?scene=off shows a game's own street
   const url = () => {
     if (forced === undefined) {
       const q = new URLSearchParams(location.search).get('scene');
-      if (!q) forced = null; else if (q === 'off') forced = 'off'; else { const [setting, time, props] = q.replace(/ /g, '+').split('/'); forced = { setting, time, props: props ? props.split(',') : [] }; } // a '+' in an address arrives as a space
+      if (!q) forced = null; else if (q === 'off') forced = 'off'; else { const [setting, time, props, signs] = q.replace(/ /g, '+').split('/'); forced = { setting, time, props: props ? props.split(',') : [], signs: signs ? signs.split(',') : [] }; } // a '+' in an address arrives as a space
     }
     return forced;
   };
@@ -373,7 +444,8 @@
     if (!R) {
       const name = scene.setting || 'kanto';
       if (!SETTINGS[name]) console.warn('scene setting not known: ' + name + ' (use ' + Object.keys(SETTINGS).join(', ') + ')');
-      R = { name: SETTINGS[name] ? name : 'kanto', L: TOD().get(scene.time), props: DA.props.check(scene.props || []) };
+      R = { name: SETTINGS[name] ? name : 'kanto', L: TOD().get(scene.time), props: null, signs: null };
+      R.props = DA.props.check(scene.props || [], R.L); R.signs = karatula(scene.signs, R.name);
       R.S = SETTINGS[R.name]; known.set(scene, R);
     }
     return R;
@@ -393,7 +465,7 @@
     if (rect.y < foot) {
       T.sky(ctx, L, rect.x, rect.w, foot, h * k, t, k, sun);
       if (rect.y < up) { ctx.fillStyle = S.roof ? T.tone(L, '#6f7f88') : L.sky[0]; ctx.fillRect(rect.x, rect.y, rect.w, up - rect.y + 1); }
-      ctx.save(); ctx.translate(cx - (w * k) / 2, up); ctx.scale(k, k); S.drawBackground(ctx, w, h, t, L); ctx.restore();
+      ctx.save(); ctx.translate(cx - (w * k) / 2, up); ctx.scale(k, k); S.drawBackground(ctx, w, h, t, L, R.signs); ctx.restore();
     }
     if (ground) {
       const s = S.ground(L), y0 = Math.max(foot, rect.y);
@@ -416,5 +488,5 @@
     return true;
   };
 
-  DA.scenery = { settings: SETTINGS, names: Object.keys(SETTINGS), resolve, draw, tools: { INK, ink, rr, oval, shape, seg, label, damit, sheet, stamp } };
+  DA.scenery = { settings: SETTINGS, names: Object.keys(SETTINGS), signs: Object.keys(KARATULA), resolve, draw, tools: { INK, ink, rr, oval, shape, seg, label, damit, tao, at, sheet, stamp } };
 })(window.DA);

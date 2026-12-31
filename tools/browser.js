@@ -54,6 +54,10 @@ const launch = () => puppeteer().launch({ executablePath: browserPath(), headles
 async function openGame(browser, { game, width, height, params = {} }) {
   const file = path.join(ROOT, 'games', game, 'index.html');
   if (!fs.existsSync(file)) throw new Error('No such game: ' + file);
+  return openPage(browser, file, params, { width, height });
+}
+
+async function openPage(browser, file, params, { width, height, wait = 10000 }) {
   const page = await browser.newPage();
   page.problems = [];
   page.on('console', (m) => { if (['error', 'warn', 'warning'].includes(m.type())) page.problems.push(m.type() + ': ' + m.text()); });
@@ -61,8 +65,14 @@ async function openGame(browser, { game, width, height, params = {} }) {
   page.on('requestfailed', (r) => page.problems.push('request failed: ' + r.url()));
   await page.setViewport({ width, height });
   await page.goto(pathToFileURL(file) + '?' + new URLSearchParams({ manual: '1', ...params }));
-  await page.waitForFunction('window.__arcade && window.__arcade.scenes.top', { timeout: 10000 });
+  await page.waitForFunction('window.__arcade && window.__arcade.scenes.top', { timeout: wait }).catch(() => { throw new Error('The page did not start. ' + page.problems.join(' | ')); });
   return page;
 }
 
-module.exports = { ROOT, options, launch, openGame };
+/** Opens tools/trailer/ stepped by hand, with one of its config files. */
+async function openTrailer(browser, { config, width, height }) {
+  if (!/^[\w-]+$/.test(config) || !fs.existsSync(path.join(ROOT, 'tools', 'trailer', config + '.js'))) throw new Error('No such trailer config: tools/trailer/' + config + '.js');
+  return openPage(browser, path.join(ROOT, 'tools', 'trailer', 'index.html'), { config }, { width, height, wait: 90000 }); // it plays every clip up to its moment first
+}
+
+module.exports = { ROOT, options, launch, openGame, openTrailer };

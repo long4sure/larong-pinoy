@@ -21,7 +21,7 @@
       // Moving about
       step: 1, dash: 1, whoosh: 1, pass: 1, lunge: 1, jump: 1, land: 1, slide: 1, tuck: 1, kaluskos: 1, sipol: 1, miyaw: 1, charge: 1, ready: 1, brake: 1, engine: 1,
       // Hitting and throwing
-      shot: 1, hit: 1, kill: 1, boom: 1, bossHit: 1, zap: 1, pulse: 1, throw: 1, tumble: 1, clink: 1, sipa: 1, flick: 1, clack: 1, pok: 1, twang: 1, unat: 1, thud: 1, splash: 1,
+      shot: 1, hit: 1, kill: 1, boom: 1, bossHit: 1, zap: 1, pulse: 1, throw: 1, tumble: 1, clink: 1, tulak: 1, lagapak: 1, pamato: 1, hop: 1, tapak: 1, sipa: 1, flick: 1, clack: 1, pok: 1, twang: 1, unat: 1, thud: 1, splash: 1,
       // Tindahan and street
       pop: 1, ask: 1, horn: 1, shutter: 1, raise: 1,
     },
@@ -32,7 +32,7 @@
      * To add one: make a folder named `voices` next to `games`, put lusot.mp3 in it, and change
      * null to 'lusot.mp3' below. That is all; no game code needs to change. */
     voices: {
-      lusot: null,   // near miss, every game; a cleared pattern (Chinese Garter)
+      lusot: null,   // near miss, every game; a cleared pattern (Chinese Garter), a clean vault (Luksong Baka)
       daplis: null,  // the closest near misses
       huli: null,    // "HULI KA!" - you are tagged (Patintero, Tumba Lata, Agawan Base)
       agaw: null,    // you touch their base (Agawan Base)
@@ -52,8 +52,12 @@
       pabili: null,  // a rush starts (Sari-sari Tindera)
       lebel: null,   // level up (Gabi ng Aswang)
       salo: null,    // a save just off the ground (Sipa)
-      delikado: null, // the sipa is about to land (Sipa)
-      bagsak: null,  // it did (Sipa)
+      delikado: null, // the sipa is about to land (Sipa); you teeter on one foot (Piko)
+      bagsak: null,  // it did (Sipa); you fall off the baka (Luksong Baka)
+      lampas: null,  // a clean vault (Luksong Baka); home from the court (Piko)
+      pasok: null, sayang: null, tapak: null, // the pamato is in, it is not, a foot on the line (Piko)
+      langit: null, bahay: null, // the top of the court, a box of your own (Piko)
+      nakayuko: null, kamay: null, baba: null, tayo: null, // the baka now stands like this (Luksong Baka)
       galing: null,  // every 50 kicks (Sipa)
       uwi: null,     // 3:00 reached
     },

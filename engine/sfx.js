@@ -133,6 +133,16 @@
     unat: { gap: 0.15, big: true, make: (o) => { const f = 190 + 90 * (o.power || 0); return [0, 1, 2, 3, 4, 5].map((i) => T(f + i * 38, f + 26 + i * 40, 0.055, 'sawtooth', 0.05 + i * 0.008, i * 0.05)); } },
     /** Tangled up in it: a slap of rubber, two dull twangs, a bump. */
     sabit: { gap: 0.3, big: true, make: () => [N(3400, 600, 0.09, 'lowpass', 0.4), T(330, 110, 0.22, 'sawtooth', 0.14), T(247, 82, 0.3, 'sawtooth', 0.1, 0.12), T(220, 98, 0.34, 'triangle', 0.24, 0.04), T(120, 42, 0.2, 'sine', 0.4, 0.26), N(600, 160, 0.14, 'lowpass', 0.26, 0.26)] },
+    /** Two hands flat on somebody's back, and push. o.power 0..1 = how high the back is. */
+    tulak: { gap: 0.1, big: true, make: (o) => { const k = o.power === undefined ? 0.5 : o.power; return [N(1500, 420, 0.07, 'lowpass', 0.46), T(150 + 40 * k, 62, 0.13, 'sine', 0.46), N(2600, 1500, 0.03, 'bandpass', 0.22, 0.008), T(210, 430 + 260 * k, 0.16, 'triangle', 0.16, 0.05)]; } },
+    /** Two kids in a heap on the floor: a bump, a slide, another bump. */
+    lagapak: { gap: 0.3, big: true, make: () => [N(2600, 380, 0.12, 'lowpass', 0.46), T(180, 48, 0.2, 'sine', 0.46), T(360, 120, 0.26, 'sawtooth', 0.1, 0.02), N(1900, 800, 0.2, 'bandpass', 0.16, 0.1), T(120, 40, 0.18, 'sine', 0.38, 0.2), N(600, 170, 0.14, 'lowpass', 0.28, 0.2)] },
+    /** A chip of tile lands on cement. o.power 0..1: 1 = flat and clean, less = it skids. */
+    pamato: { gap: 0.1, big: true, make: (o) => { const k = o.power === undefined ? 1 : o.power; return [N(4200, 1500, 0.035, 'bandpass', 0.5), T(1250, 1090, 0.05, 'triangle', 0.24), T(2480, 2350, 0.06, 'sine', 0.1), T(170, 80, 0.07, 'sine', 0.26), N(3600, 1900, 0.03, 'bandpass', 0.24, 0.075), ...(k < 0.7 ? [N(2600, 1300, 0.22, 'bandpass', 0.2, 0.06)] : [])]; } },
+    /** Bare feet on chalk. o.step climbs along the court; o.two = both feet; o.good = right in the middle. */
+    hop: { gap: 0.05, big: true, make: (o) => { const k = climb(o.step || 0); return [N(1300, 420, 0.05, 'lowpass', 0.4), T(165, 78, 0.07, 'sine', 0.32), ...(o.two ? [N(1500, 480, 0.05, 'lowpass', 0.3, 0.035), T(140, 70, 0.07, 'sine', 0.24, 0.035)] : []), T(up(440, k), up(440, k), 0.11, 'triangle', 0.15, 0.012), ...(o.good ? [T(up(880, k), up(880, k), 0.16, 'sine', 0.1, 0.02)] : [])]; } },
+    /** A foot on the line: a flat slap, a scuff, two sour notes. */
+    tapak: { gap: 0.3, big: true, make: () => [N(2200, 420, 0.09, 'lowpass', 0.48), T(150, 55, 0.14, 'sine', 0.42), N(2900, 1500, 0.16, 'bandpass', 0.2, 0.05), T(233, 220, 0.12, 'square', 0.08, 0.05), T(165, 139, 0.26, 'square', 0.09, 0.17)] },
     thud: { gap: 0.15, big: true, make: () => [T(125, 36, 0.22, 'sine', 0.48), N(700, 160, 0.16, 'lowpass', 0.38), T(320, 210, 0.05, 'square', 0.05)] },
     splash: { gap: 0.15, big: true, make: () => [N(3200, 700, 0.4, 'bandpass', 0.42), N(6200, 2500, 0.26, 'highpass', 0.12, 0.05), T(120, 45, 0.16, 'sine', 0.3)] },
 

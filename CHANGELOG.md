@@ -10,7 +10,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 ### Changed
 
 - Sipa is now played at the plaza at dusk, Luksong Tinik among the rice fields in the morning, and Tumba Lata in an alley on a
-  rainy night. Rules and balance are unchanged.
+  rainy night. Rules and balance are unchanged, and their demos are re-recorded in the new look.
 - More compact launcher grid to fit more games on screen: a slimmer header, smaller cards and up to five in a row, so all
   the games fit a 1080p screen without scrolling. The description, controls and bot link moved behind a "?" on each card.
 - Re-recorded the first eight demos with the games' music and sound effects. Bot footage, not stored in git.
@@ -25,6 +25,27 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ### Added
 
+- Animated trailer system in `tools/trailer/`: a timeline of beats in one config file, live gameplay clips, its own music,
+  Tagalog subtitles, and a slot for a recorded voice in every beat. `record.js --trailer` saves it with sound.
+- The 64-second Tara Laro brand trailer, ready for a voice-over.
+- Pinoy food and drink props for the shared scenery: fishball and kwek-kwek cart, banana cue and turon stall, buko stand,
+  halo-halo stand, mais cart, pandesal bike, and stacks of soda crates and beer cases. `tinda` picks what is sold at that hour.
+- Parody signs, chosen with `signs` in a game's `scene` line: store boards, tarps, small wall signs and old election posters.
+  Every name is invented, and the README has the rule for adding more.
+- Luksong Baka, Piko and Tumba Lata use the new pack. Rules, balance and seeded runs are unchanged in all fourteen games, and
+  the other eleven look the same as before.
+- Piko: hopscotch, with sound from the start, set in the eskinita scene (morning, with a taho vendor and a cat passing). Toss
+  the pamato into the box, then hop the chalk court and back on one foot and two. The target moves farther every turn, up to
+  LANGIT. With "PASOK!", "LAMPAS!", slow-motion "DELIKADO!" teetering, a barkada that counts, confetti at LANGIT, a bahay of
+  your own for clearing the whole court, and its own auto-play bot.
+- Shared sounds `pamato` (a chip of tile on cement), `hop` (bare feet on chalk) and `tapak` (a foot on the line), and voice hooks
+  for "PASOK!", "SAYANG!", "TAPAK!", "LANGIT!" and "BAHAY!". No recordings are included.
+- Luksong Baka: Filipino leapfrog, with sound from the start and the first game set in the covered-court scene (noon, with a
+  tricycle and a sorbetes cart passing). Leap at the mark, push off the baka's back, and clear a baka that rises from
+  NAKAYUKO to TAYO. With "LAMPAS!", slow-motion "DAPLIS!", a barkada that counts every clear, confetti at TAYO, and its
+  own auto-play bot.
+- Shared sounds `tulak` (hands on a back, and push) and `lagapak` (two kids in a heap), and voice hooks for "LAMPAS!" and the
+  four stance names. No recordings are included.
 - Shared scenery, time-of-day and ambient-prop system (`engine/scenery.js`, `timeofday.js`, `props.js`): seven places, four
   times of day, rain, and jeepneys, vendors and cats passing by. A game opts in with one `scene` line in its config, and
   `?scene=` in the address previews a look. It only draws, so seeded runs are identical with or without it.

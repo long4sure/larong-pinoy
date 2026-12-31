@@ -1,11 +1,12 @@
-/* engine/props.js - life going by in the background: a jeepney, the magtataho, a cat, kids with chalk.
+/* engine/props.js - life in the background: a jeepney, the magtataho, a fishball cart, a cat, kids with chalk.
  * Decoration only. A prop is not an entity: it has no hitbox, nothing can look it up, and nothing is stored between
  * frames. Who passes, when and which way is worked out from the clock with this file's own fixed numbers (never a
  * game's rng), so a seeded run plays exactly the same with or without them. */
 (function (DA) {
   'use strict';
-  const { INK, rr, oval, shape, seg, label, damit } = DA.scenery.tools, TOD = DA.timeofday;
-  const MAX = 4; // most things passing at once, whatever a config asks for
+  const { INK, rr, oval, shape, seg, label, damit, tao, at } = DA.scenery.tools, TOD = DA.timeofday;
+  const MAX = 4, MAX_STAND = 3; // most things on screen at once, whatever a config asks for, and how many of them may be stalls
+  const PWESTO = [-215, 225, -560, 570]; // where stalls stand, first come first served
 
   /** The cosmetic number stream: a hash of (slot, salt), 0..1. */
   const pick = (n, salt) => { let h = Math.imul(n + 101, 374761393) ^ Math.imul(salt + 7, 668265263); h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
@@ -22,7 +23,17 @@
     oval(g, 14, -123, 2.6, 3.6, INK); seg(g, INK, 2.4, 11, -114, 17, -115);
     if (hat === 'salakot') shape(g, [-24, -132, 5, -158, 36, -132], '#d9b06a', 3.5); else if (hat) { g.fillStyle = hat; g.beginPath(); g.arc(5, -130, 18, Math.PI, 0); g.fill(); g.lineWidth = 3; g.strokeStyle = INK; g.stroke(); rr(g, 16, -134, 20, 6, 3, hat, 2.5); }
   };
-  // way: 'road' things pass far off, 'walk' things pass at walking pace. size: sheet w, h. speed in units per second.
+  /** A push-cart body between x0 and x1; its counter is at `top`. */
+  const kariton = (g, x0, x1, top, c, trim) => { wheel(g, x0 + 26, 20); wheel(g, x1 - 26, 20); rr(g, x0, top, x1 - x0, -30 - top, 7, c, 4.5); rr(g, x0 - 6, top - 10, x1 - x0 + 12, 13, 4, trim, 3.5); };
+  /** A stall table with a cloth, standing on the ground. */
+  const mesa = (g, x0, x1, top, c, trim) => { for (const x of [x0 + 10, x1 - 10]) seg(g, INK, 9, x, top, x, -2); rr(g, x0, top, x1 - x0, -16 - top, 4, c, 4.5); for (let x = x0 + 12; x < x1 - 6; x += 24) seg(g, 'rgba(0,0,0,0.13)', 5, x, top + 8, x, -22); rr(g, x0 - 7, top - 10, x1 - x0 + 14, 13, 4, trim, 3.5); };
+  const payong = (g, x, y, foot, a, b, r = 84) => { seg(g, INK, 7, x, foot, x, y); for (let i = 0; i < 6; i++) shape(g, [x, y - 34, x - r + i * r / 3, y + 10, x - r + (i + 1) * r / 3, y + 10], i % 2 ? b : a, 3); };
+  const trapal = (g, x0, x1, y, foot, a, b) => { for (const x of [x0 + 8, x1 - 8]) seg(g, INK, 7, x, foot, x, y); const n = 7, d = (x1 - x0) / n; for (let i = 0; i < n; i++) shape(g, [x0 + i * d, y - 22, x0 + (i + 1) * d, y - 22, x0 + (i + 1) * d, y + 12, x0 + (i + 0.5) * d, y + 21, x0 + i * d, y + 12], i % 2 ? b : a, 3); };
+  const tanda = (g, str, x, y, w, h, fill, color, size) => { rr(g, x - w / 2, y - h / 2, w, h, 4, fill, 3); label(g, str, x, y + 1, w - 12, size, color); };
+  /** Whoever minds the stall, behind the counter, with a busy hand. */
+  const tindero = (g, x, top, shirt, skin, cap, hx, hy) => { at(g, x, top, 1.32, (q) => tao(q, 0, 0, shirt, skin, cap)); seg(g, INK, 13, x + 18, top - 34, hx, hy); seg(g, skin, 8, x + 18, top - 34, hx, hy); };
+  const kawali = (g, x, y, oil) => { rr(g, x - 25, y - 13, 50, 13, 3, '#8d979c', 3); for (const q of [-13, 0, 13]) shape(g, [x + q - 5, y - 12, x + q, y - 23, x + q + 5, y - 12], '#5cc8ff', 0); g.beginPath(); g.ellipse(x, y - 30, 38, 17, 0, 0, Math.PI); g.closePath(); g.fillStyle = '#33333d'; g.fill(); g.lineWidth = 3; g.strokeStyle = INK; g.stroke(); oval(g, x, y - 30, 38, 9, '#4a4a55', 3); oval(g, x, y - 30, 31, 6, oil); };
+  // way: 'road' things pass far off, 'walk' things pass at walking pace, 'tayo' things stand where they are. usok = where steam rises. size: sheet w, h. speed in units per second.
   const KINDS = {
     jeepney: { way: 'road', w: 400, h: 220, speed: 150, frames: 1, draw(g) {
       rr(g, -176, -160, 300, 122, 8, '#e63946', 4.5); shape(g, [118, -128, 146, -88, 184, -78, 186, -36, 118, -36], '#d8dde0', 4.5); // body and nose
@@ -60,7 +71,61 @@
       oval(g, -2, -29, 32, 14, c, 3.5); for (const x of [-16, -4, 8]) seg(g, '#c9742a', 4, x, -41, x + 2, -31); shape(g, [22, -48, 25, -62, 34, -52], c, 3); shape(g, [38, -52, 47, -61, 48, -46], c, 3); oval(g, 35, -42, 15, 13, c, 3.5); oval(g, 40, -44, 2.3, 3.4, INK); oval(g, 48, -40, 2.4, 2, '#e8707a');
     } },
   };
-  const ALIAS = { trike: 'tricycle', pusa: 'cat', sampayan: 'laundry', bata: 'kids', chalk: 'kids', jeep: 'jeepney' };
+  // Food and drink. Every name on a cart is what it sells; the soda and the beer are invented.
+  Object.assign(KINDS, {
+    fishball: { way: 'tayo', w: 330, h: 250, frames: 2, usok: [44, -134], draw(g, f) { // fishball and kwek-kwek, straight from the oil
+      tindero(g, -34, -84, '#ff86bd', '#b9783f', '#ffffff', 14, f ? -118 : -110); payong(g, -84, -206, -84, '#e63946', '#ffd23f', 66);
+      kariton(g, -104, 112, -84, '#3aa655', '#f3e6c0'); label(g, 'FISHBALL', 4, -66, 190, 3.6, '#ffffff'); label(g, 'KWEK-KWEK', 4, -42, 180, 2.8, '#ffe28a');
+      kawali(g, 44, -93, '#e8b23a'); for (let i = 0; i < 7; i++) oval(g, 20 + i * 8, -124 + ((i + f) % 3) * 2, 6, 5, i % 3 ? '#fbe6bd' : '#ff8c1a', 2);
+      for (const [x, c] of [[-16, '#8a3f1c'], [2, '#d8402a']]) { rr(g, x - 7, -114, 14, 21, 3, c, 2.5); rr(g, x - 4, -119, 8, 6, 2, '#ffffff', 2); } // sawsawan
+      rr(g, 88, -118, 22, 25, 3, '#8fd6ff', 3); for (let i = 0; i < 3; i++) { const x = 92 + i * 7, y = -148 - (i % 2) * 7; seg(g, '#c9a05a', 2.6, x, -116, x, y); for (let q = 0; q < 3; q++) oval(g, x, y + 3 + q * 9, 4.6, 4.6, i === 1 ? '#ff8c1a' : '#fbe6bd', 1.8); }
+    }, lit(g) { DA.glow(g, -60, -176, 80, '#ffd98a', 0.8); DA.glow(g, 44, -108, 46, '#ffb84a', 0.7); } },
+    bananacue: { way: 'tayo', w: 270, h: 240, frames: 2, usok: [56, -128], draw(g, f) { // saging na saba in hot sugar, and turon
+      trapal(g, -118, 118, -204, -70, '#ff8c1a', '#fff3d0'); tindero(g, -4, -80, '#8fe0c0', '#a5672f', '#e63946', 38, f ? -114 : -106);
+      mesa(g, -112, 112, -78, '#7b4fc0', '#c9a06a'); label(g, 'BANANA CUE', 0, -58, 196, 3.7, '#ffd23f'); label(g, 'TURON', 0, -32, 100, 3, '#ffffff');
+      kawali(g, 60, -87, '#b5651d'); for (let i = 0; i < 4; i++) oval(g, 40 + i * 13, -118 + ((i + f) % 2) * 2, 9, 5, '#d98a2b', 2);
+      for (let r = 0; r < 3; r++) { const y = -96 - r * 13; seg(g, '#e9d2a0', 3, -108 + r * 6, y, -36 - r * 4, y); for (let i = 0; i < 4 - (r > 1 ? 1 : 0); i++) oval(g, -94 + r * 6 + i * 16, y, 9.5, 6.5, i % 2 ? '#c9742a' : '#e0962f', 2.2); } // on their sticks
+      for (let i = 0; i < 3; i++) rr(g, -26 + (i % 2) * 5, -98 - i * 8, 26, 9, 4, '#d98a3a', 2.2);
+    }, lit(g) { DA.glow(g, 0, -178, 100, '#ffd98a', 0.8); } },
+    buko: { way: 'tayo', w: 330, h: 240, frames: 2, draw(g, f) { // cold buko juice, fresh from the shell
+      tindero(g, 30, -76, '#ffffff', '#8f5528', '#2a7de0', 58, f ? -108 : -100); payong(g, 86, -196, -74, '#2fa58a', '#ffffff', 70);
+      mesa(g, -110, 112, -74, '#2fa58a', '#f3e6c0'); label(g, 'BUKO JUICE', 0, -46, 196, 5, '#ffffff');
+      for (const [x, y] of [[-94, -98], [-64, -98], [-34, -98], [-79, -122], [-49, -122], [-64, -145]]) { oval(g, x, y, 17, 15, '#5aa845', 3); oval(g, x - 5, y - 4, 6, 4, '#8fd06a'); shape(g, [x - 5, y - 13, x + 5, y - 13, x, y - 19], '#c9a05a', 2); }
+      rr(g, 74, -124, 34, 40, 5, '#eaf8ff', 3); rr(g, 78, -112 + f, 26, 26 - f, 3, '#dff0e6', 0); for (const [x, y] of [[84, -106], [95, -100], [88, -94]]) rr(g, x, y, 9, 5, 1, '#ffffff', 0); rr(g, 70, -130, 42, 8, 3, '#2a9df4', 2.5);
+      oval(g, 6, -96, 14, 12, '#5aa845', 3); oval(g, 6, -105, 10, 4, '#ffffff', 2); seg(g, '#e63946', 3.5, 8, -106, 14, -126);
+    }, lit(g) { DA.glow(g, 60, -166, 80, '#ffd98a', 0.75); } },
+    halohalo: { way: 'tayo', w: 270, h: 250, frames: 2, draw(g, f) { // shaved ice with a bit of everything
+      trapal(g, -118, 118, -212, -74, '#ff86bd', '#ffffff'); tindero(g, 8, -84, '#ffd23f', '#c98f62', null, -34, f ? -128 : -122);
+      mesa(g, -112, 112, -82, '#8fd6ff', '#ffffff'); label(g, 'HALO-HALO', 0, -59, 200, 4.2, '#7b2f8f'); label(g, 'PAMPALAMIG!', 0, -32, 150, 2.6, '#c4343f');
+      rr(g, -92, -100, 60, 9, 2, '#5a666c', 3); rr(g, -84, -146, 9, 48, 2, '#5a666c', 3); rr(g, -50, -146, 9, 48, 2, '#5a666c', 3); rr(g, -90, -154, 56, 11, 3, '#e63946', 3); rr(g, -76, -138, 28, 21 - f, 3, '#e6f8ff', 2.5); seg(g, INK, 6, -62, -154, -62, -168, -40, -168 + f * 4); shape(g, [-78, -101, -62, -114, -46, -101], '#ffffff', 2); // the ice shaver
+      [[46, '#b58ae0'], [72, '#ff9a2a'], [98, '#8bc65a']].forEach(([x, c], i) => { shape(g, [x - 12, -130, x + 12, -130, x + 8, -92, x - 8, -92], '#f4fbff', 0); g.fillStyle = ['#7a2a20', '#3aa655', '#ffd23f'][i]; g.fillRect(x - 8, -102, 16, 9); g.fillStyle = '#ffffff'; g.fillRect(x - 10, -113, 20, 11); g.fillStyle = '#f6d9a8'; g.fillRect(x - 11, -122, 22, 9); shape(g, [x - 12, -130, x + 12, -130, x + 8, -92, x - 8, -92], 'rgba(255,255,255,0)', 3); oval(g, x, -132, 11, 9, c, 2.5); seg(g, '#e63946', 2.6, x + 5, -134, x + 11, -150); });
+    }, lit(g) { DA.glow(g, 0, -186, 100, '#ffe0f0', 0.8); } },
+    mais: { way: 'walk', w: 290, h: 180, speed: 38, frames: 2, usok: [44, -112], draw(g, f) { // inihaw na mais, still on the coals
+      kariton(g, -22, 128, -78, '#e8a23a', '#6e625c'); label(g, 'MAIS', 53, -57, 120, 5, '#ffffff'); rr(g, -12, -96, 130, 9, 2, '#3a3038', 3); for (let i = 0; i < 5; i++) oval(g, 4 + i * 24, -91, 7, 2.6, f === i % 2 ? '#ff8c1a' : '#e0452a');
+      for (let i = 0; i < 4; i++) { const x = 8 + i * 30; rr(g, x - 13, -110, 27, 12, 6, '#ffd23f', 2.6); for (let q = -8; q < 12; q += 5) seg(g, '#c98a1a', 1.8, x + q, -108, x + q, -100); shape(g, [x + 13, -109, x + 23, -112, x + 20, -104, x + 23, -96, x + 13, -99], '#6fb85a', 2); }
+      g.save(); g.translate(-76, 0); lakad(g, f, { shirt: '#2a9df4', shorts: '#6a4a34', skin: '#8f5528', hat: 'salakot', arm: [44, -74] }); g.restore(); seg(g, INK, 6, -34, -74, -18, -70);
+    }, lit(g) { DA.glow(g, 50, -94, 74, '#ff8c2a', 0.9); } },
+    pandesal: { way: 'walk', w: 240, h: 190, speed: 66, frames: 2, draw(g, f) { // mainit na pandesal, by bike, before school
+      for (const x of [-58, 62]) { oval(g, x, -30, 29, 29, 'rgba(255,255,255,0.18)', 5); for (let i = 0; i < 3; i++) { const a = i * 1.05 + f * 0.5; seg(g, '#a4afb4', 2, x - Math.cos(a) * 26, -30 - Math.sin(a) * 26, x + Math.cos(a) * 26, -30 + Math.sin(a) * 26); } oval(g, x, -30, 5, 5, '#d8d3c6', 2.5); }
+      for (const [c, w] of [[INK, 9], ['#2a9df4', 5]]) { seg(g, c, w, -58, -30, -22, -68, 42, -72, 4, -30, -58, -30); seg(g, c, w, -22, -68, 4, -30); seg(g, c, w, 62, -30, 40, -88); } seg(g, INK, 6, 40, -88, 54, -94); rr(g, -38, -78, 28, 8, 4, '#3b3b4a', 2.5);
+      const kx = f ? 24 : 12, ky = f ? -50 : -42, py = f ? -22 : -14; seg(g, INK, 14, -20, -80, kx, ky, 6, py); seg(g, '#a5672f', 9, -20, -80, kx, ky, 6, py); oval(g, 11, py + 2, 11, 5, '#e85d5d', 2.5); // pedalling
+      rr(g, -36, -94, 30, 22, 7, '#3b3b4a', 3); shape(g, [-34, -134, -8, -138, -4, -86, -36, -86], '#ffffff', 3.5); seg(g, INK, 13, -14, -126, 16, -110, 46, -96); seg(g, '#a5672f', 8, -14, -126, 16, -110, 46, -96);
+      oval(g, -12, -156, 17, 18, '#a5672f', 3.5); g.fillStyle = '#ff8c1a'; g.beginPath(); g.arc(-13, -160, 17, Math.PI, 0); g.fill(); g.lineWidth = 3; g.strokeStyle = INK; g.stroke(); rr(g, -2, -164, 19, 6, 3, '#ff8c1a', 2.5); oval(g, -4, -155, 2.4, 3.4, INK);
+      rr(g, -112, -108, 70, 44, 4, '#c9a06a', 4); label(g, 'PANDESAL', -77, -85, 62, 3, '#6a2f14'); for (let i = 0; i < 4; i++) oval(g, -101 + i * 16, -111, 10, 7, '#e0a45a', 2.4); shape(g, [-116, -118, -96, -127, -54, -126, -38, -116], '#ffffff', 2.5); // under a clean cloth
+      oval(g, 56, -103, 6, 6, '#e63946', 2.5); // potpot!
+    } },
+    softdrinks: { way: 'tayo', w: 190, h: 170, frames: 1, draw(g) { // crates of KILIG KOLA
+      const kahon = (x, y, c) => { for (let i = 0; i < 5; i++) { rr(g, x - 30 + i * 13, y - 50, 8, 18, 3, ['#7a2a5a', '#5a2a7a'][i % 2], 2); oval(g, x - 26 + i * 13, y - 51, 4.6, 2.6, '#ffd23f', 1.6); } rr(g, x - 38, y - 38, 76, 38, 4, c, 4); label(g, 'KILIG KOLA', x, y - 18, 66, 3, '#ffffff'); };
+      kahon(-42, 0, '#8a3fae'); kahon(42, 0, '#e0559a'); kahon(-42, -38, '#e0559a'); kahon(42, -38, '#8a3fae'); kahon(-38, -76, '#8a3fae');
+    } },
+    beer: { way: 'tayo', w: 180, h: 150, frames: 1, draw(g) { // cases marked only SERBESA
+      const kahon = (x, y, c) => { rr(g, x - 38, y - 40, 76, 40, 3, c, 4); g.fillStyle = 'rgba(255,255,255,0.25)'; g.fillRect(x - 36, y - 30, 72, 5); label(g, 'SERBESA', x, y - 15, 62, 3, '#fff3d0'); };
+      kahon(-41, 0, '#3f7a4a'); kahon(41, 0, '#a9713f'); kahon(-36, -40, '#a9713f'); kahon(42, -40, '#3f7a4a'); for (let i = 0; i < 3; i++) { rr(g, 22 + i * 17, -108, 11, 28, 4, '#7a4a1c', 2.5); rr(g, 25 + i * 17, -118, 5, 12, 2, '#7a4a1c', 2); }
+    } },
+  });
+  /** 'tinda' in a list means: whatever is sold at this hour. */
+  const TINDA = { umaga: ['pandesal', 'taho'], tanghali: ['halohalo', 'sorbetes'], hapon: ['fishball', 'bananacue', 'mais'], gabi: ['balut', 'fishball'] };
+  const ALIAS = { kwekkwek: 'fishball', 'kwek-kwek': 'fishball', turon: 'bananacue', 'banana-cue': 'bananacue', coconut: 'buko', corn: 'mais', 'halo-halo': 'halohalo', softdrink: 'softdrinks', soda: 'softdrinks', serbesa: 'beer', trike: 'tricycle', pusa: 'cat', sampayan: 'laundry', bata: 'kids', chalk: 'kids', jeep: 'jeepney' };
   const STAY = ['laundry', 'kids'];
 
   const frame = (o, kind, f, left) => {
@@ -100,25 +165,29 @@
 
   DA.props = {
     names: [...Object.keys(KINDS), ...STAY],
-    /** Tidies the list from a config: real names only, each once. */
-    check(list) {
-      const out = [];
-      for (const raw of [].concat(list)) { const id = ALIAS[raw] || raw; if (!KINDS[id] && !STAY.includes(id)) console.warn('scene prop not known: ' + raw + ' (use ' + DA.props.names.join(', ') + ')'); else if (!out.includes(id)) out.push(id); }
+    /** Tidies the list from a config: real names only, each once. 'fishball@-300' says where a stall stands. */
+    check(list, L = TOD.get()) {
+      const out = [], ask = [].concat(list).flatMap((n) => (n === 'tinda' ? TINDA[L.key.split('+')[0]] : n));
+      out.at = {};
+      for (const raw of ask) { const [name, x] = String(raw).split('@'), id = ALIAS[name] || name; if (x && !isNaN(x)) out.at[id] = +x; if (!KINDS[id] && !STAY.includes(id)) console.warn('scene prop not known: ' + raw + ' (use ' + DA.props.names.join(', ') + ')'); else if (!out.includes(id)) out.push(id); }
       return out;
     },
-    /** What is on screen at time t, never more than MAX. Pure: same t, same answer. */
+    /** What is on screen at time t, never more than MAX: stalls, then whoever passes. Pure: same t, same answer. */
     list(names, t, span) {
-      const of = (way) => names.filter((n) => KINDS[n] && KINDS[n].way === way);
-      return [...passing(t + 5, of('road'), 15, 11, span), ...passing(t + 7, of('walk'), 12, 53, span)].slice(0, MAX);
+      const of = (way) => names.filter((n) => KINDS[n] && KINDS[n].way === way), at = names.at || {};
+      const stalls = of('tayo').slice(0, MAX_STAND).map((kind, i) => ({ kind, left: false, at: at[kind] === undefined ? PWESTO[i] : at[kind], age: t + i * 0.37 }));
+      return [...stalls, ...passing(t + 5, of('road'), 15, 11, span), ...passing(t + 7, of('walk'), 12, 53, span)].slice(0, MAX);
     },
-    /** o: { L, foot, t, k, span, cx } and the shared sheet painter. Vehicles pass behind people on foot. */
+    /** o: { L, foot, t, k, span, cx } and the shared sheet painter. Vehicles pass behind the stalls, people on foot in front. */
     draw(ctx, names, o) {
       ctx.save(); ctx.translate(o.cx, o.foot); ctx.scale(o.k, o.k);
       if (names.includes('laundry')) laundry(ctx, o);
-      for (const p of DA.props.list(names, o.t, Math.max(720, o.span / o.k))) {
-        const K = KINDS[p.kind], road = K.way === 'road', f = K.frames > 1 ? Math.floor(p.age * (K.speed / 15)) % 2 : 0;
-        const bob = road ? Math.sin(o.t * 17) * 1.2 : f * -2.5;
-        o.stamp(ctx, frame(o, p.kind, f, p.left), p.left ? -p.at : p.at, (road ? 0 : 9) + bob);
+      const layer = { road: 0, tayo: 1, walk: 2 }, rank = (p) => layer[KINDS[p.kind].way];
+      for (const p of DA.props.list(names, o.t, Math.max(720, o.span / o.k)).sort((a, b) => rank(a) - rank(b))) {
+        const K = KINDS[p.kind], road = K.way === 'road', stall = K.way === 'tayo', f = K.frames > 1 ? Math.floor(p.age * (stall ? 2.4 : K.speed / 15)) % 2 : 0;
+        const bob = road ? Math.sin(o.t * 17) * 1.2 : stall ? 0 : f * -2.5, x = p.left ? -p.at : p.at, y = (road ? 0 : stall ? 4 : 9) + bob;
+        o.stamp(ctx, frame(o, p.kind, f, p.left), x, y);
+        if (K.usok) for (let i = 0; i < 3; i++) { const u = (o.t * 0.45 + i / 3) % 1; DA.glow(ctx, x + (p.left ? -1 : 1) * K.usok[0] + Math.sin(u * 5 + i) * 7, y + K.usok[1] - u * 54, 12 + u * 17, TOD.tone(o.L, '#ffffff'), 0.5 * Math.sin(u * Math.PI)); }
       }
       if (names.includes('kids')) { ctx.save(); ctx.translate(8, 15); kids(ctx, o); ctx.restore(); }
       ctx.restore();

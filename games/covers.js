@@ -90,6 +90,33 @@
       g.save(); g.translate(478, 232); g.rotate(0.2); rect(g, '#2a1a14', -6, -148, 12, 156, 4); rect(g, '#d9b45a', -3, -145, 6, 150, 2); shape(g, '#2a1a14', 2, -148, 76, -134, 62, -108, 76, -82, 2, -88); shape(g, '#e63946', 6, -142, 67, -130, 55, -108, 67, -88, 6, -94); g.restore(); // the flag
       bata(g, 424, 326, 1.42, '#ffd23f', '#e63946', [-40, -40, 42, -72], [-26, -14, 24, 0]);
     },
+    piko(g) {
+      sky(g, '#7cc8f8', '#ffe6a6'); // an alley in the morning
+      shape(g, '#c98a6a', 0, 0, 176, 0, 214, 128, 0, 190); shape(g, '#8fa98c', 640, 0, 464, 0, 426, 128, 640, 190); rect(g, '#b98d74', 214, 62, 212, 70);
+      for (const [x, y] of [[26, 48], [100, 44], [508, 44], [582, 48]]) rect(g, '#43382f', x, y, 44, 40, 3); for (const y of [22, 40]) { g.strokeStyle = '#33211c'; g.lineWidth = 3; g.beginPath(); g.moveTo(0, y); g.quadraticCurveTo(320, y + 40, 640, y - 6); g.stroke(); }
+      [['#e63946', 262], ['#ffffff', 304], ['#ffd23f', 346]].forEach(([c, x]) => shape(g, c, x, 50, x + 30, 50, x + 26, 86, x + 4, 86));
+      shape(g, '#8d8794', 0, 190, 214, 128, 426, 128, 640, 190, 640, 360, 0, 360);
+      const box = (c, n, x0, x1, X0, X1, y0, y1) => { shape(g, c, x0, y0, x1, y0, X1, y1, X0, y1); line(g, '#fffdf2', 6, x0, y0, x1, y0, X1, y1, X0, y1, x0, y0); DA.text(g, n, (x0 + x1 + X0 + X1) / 4, (y0 + y1) / 2, { size: (y1 - y0) / 11, align: 'center', color: '#ffffff', outline: true }); };
+      shape(g, '#fff3b8', 256, 152, 268, 134, 320, 126, 372, 134, 384, 152);
+      box('#6fe0d0', '7', 256, 320, 244, 320, 152, 186); box('#ff8a7a', '8', 320, 384, 320, 396, 152, 186); box('#c79bff', '6', 280, 360, 272, 368, 186, 226);
+      box('#8fe06a', '4', 218, 320, 198, 320, 226, 280); box('#ffb03a', '5', 320, 422, 320, 442, 226, 280); box('#ffd23f', '1', 254, 386, 240, 400, 280, 354);
+      shape(g, '#2a1a14', 348, 262, 356, 244, 380, 242, 394, 256, 384, 272, 360, 274); shape(g, '#d8593c', 352, 260, 359, 247, 379, 246, 389, 256, 381, 268, 362, 270);
+      g.globalAlpha = 0.35; oval(g, 258, 262, 34, 8, '#2a1a14'); g.globalAlpha = 1;
+      bata(g, 258, 232, 1.35, '#ffd23f', '#e63946', [-46, -66, 44, -72], [-6, 0, 20, -20]); // one foot, arms out
+    },
+    'luksong-baka'(g) {
+      rect(g, '#cfe6ee', 0, 0, 640, 200); rect(g, '#6f7f88', 0, 0, 640, 34); // covered court
+      for (let x = -20, i = 0; x < 640; x += 54, i++) line(g, '#8d979c', 7, x, i % 2 ? 38 : 72, x + 54, i % 2 ? 72 : 38);
+      for (let r = 2; r >= 0; r--) { rect(g, r % 2 ? '#c7bda8' : '#d6ccb6', 0, 112 + (2 - r) * 34, 640, 36); for (let i = 0; i < 13; i++) if ((i * 7 + r * 3) % 4) { const x = 22 + i * 50 + (r % 2) * 20, y = 112 + (2 - r) * 34; oval(g, x, y - 2, 13, 15, ['#e63946', '#ffd23f', '#2a9df4', '#ff86bd', '#3aa655'][(i + r) % 5]); oval(g, x, y - 20, 9, 9, ['#b9783f', '#8f5528', '#c98f62'][(i + r) % 3]); } }
+      rect(g, '#3a7fb8', 0, 210, 640, 26); rect(g, '#5fa38f', 0, 236, 640, 124);
+      shape(g, 'rgba(216,84,62,0.6)', 170, 262, 470, 262, 540, 360, 100, 360); line(g, '#ffffffcc', 6, 0, 262, 640, 262);
+      g.globalAlpha = 0.3; oval(g, 322, 330, 78, 13, '#2a1a14'); g.globalAlpha = 1;
+      for (const [c, w] of [['#2a1a14', 33], ['#a5672f', 24]]) { line(g, c, w, 290, 262, 296, 294, 286, 326); line(g, c, w, 356, 236, 352, 268, 312, 282); } // the baka: hands on knees
+      line(g, '#2a1a14', 66, 296, 246, 352, 224); line(g, '#2a7de0', 56, 296, 246, 352, 224);
+      oval(g, 396, 226, 29, 29, '#2a1a14'); oval(g, 396, 226, 25, 25, '#a5672f'); g.fillStyle = '#231510'; g.beginPath(); g.arc(396, 222, 25, Math.PI * 0.9, Math.PI * 1.95); g.fill(); oval(g, 408, 230, 3.5, 5, '#2a1a14');
+      bata(g, 318, 196, 1.45, '#ffd23f', '#e63946', [-22, -6, 26, -6], [-56, -8, 56, -16]); // legs wide, right over the top
+      for (const [x, y] of [[232, 226], [214, 206], [412, 188], [430, 172]]) oval(g, x, y, 9, 7, '#ffffffcc');
+    },
     'chinese-garter'(g) {
       sky(g, '#2f9df0', '#8fd4ff', '#fff0c4');
       oval(g, 320, 74, 40, 40, '#fff3a8'); for (const [x, y] of [[150, 64], [184, 54], [220, 66]]) oval(g, x, y, 34, 16, '#ffffff');

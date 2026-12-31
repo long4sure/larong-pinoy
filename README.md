@@ -2,9 +2,11 @@
 
 **TARA, LARO!** Mga laro ng araw-araw, gawa sa Pinas.
 
-Twelve Filipino arcade games on a small 2D browser engine with no dependencies. The menus and callouts are in
+Fourteen Filipino arcade games on a small 2D browser engine with no dependencies. The menus and callouts are in
 Tagalog and light Taglish.
 
+- **Piko**: hopscotch in the alley. Toss your pamato into the box, then hop the court and back without touching a line.
+- **Luksong Baka**: Filipino leapfrog. Leap, push off the baka's back, and watch it stand taller every round.
 - **Chinese Garter**: hop over the garter on the beat as it climbs from the knees to hands-up.
 - **Taguan**: hide-and-seek under a full moon. Spot the peeking kids and tag them before they touch the base.
 - **Holen**: street marbles. Aim, flick, and knock their marbles out of the chalk ring.
@@ -36,6 +38,51 @@ Open `index.html` in a browser and pick a game. You can also open a game's own p
 
 In every game, P or Esc pauses (so does losing window focus), M mutes, and V turns the 9:16 reel frame
 on or off.
+
+### Piko
+
+A chalk court of nine boxes: 1, 2, 3, the pair 4-5, 6, the pair 7-8, and **LANGIT** (heaven) at the top. Every turn has two
+parts. **Toss** the pamato (a chip of roof tile) into the glowing box, then **hop** up the court and back: one foot on a
+single box, both feet on a pair, never on a line and never in the box with the pamato. You pick it up on the way home.
+
+| Do this | When | Keys | Mouse / touch |
+| --- | --- | --- | --- |
+| Hold, then let go (toss) | The aim slides up the court while you hold; let go over the glowing box | Space, Enter, WASD or arrows | Hold and let go anywhere |
+| Press (hop) | The footprint, and the arrows beside the court, are level with the next box | Same | Click or tap anywhere |
+| Press left or right | The pamato fills one half of a pair: hop to the other half | A / D or left / right | The left or right half of the screen |
+| Press (steady yourself) | **DELIKADO!** You landed almost on the line and are teetering | Same | Click or tap anywhere |
+
+- Each cleared turn (**LAMPAS!**) moves the pamato one box farther, so the toss and the hopping both get longer.
+- On one foot the bar over your head runs down. When it is empty, you fall over.
+- A toss that misses (**SAYANG!**), a foot on a line or in the wrong box (**TAPAK!**) or a fall (**NATUMBA!**) costs a buhay and the
+  combo, and you try the same box again. Three and the run is over.
+- Clearing LANGIT wins a **bahay**: a box of your own where you never teeter, and a buhay back if you have lost one. Then the
+  pamato goes back to box 1, but from now on every turn hops all the way to LANGIT.
+- The aim, the footprint and your tired leg all get faster as the run goes on, and much faster after 3:00.
+
+It is played in the `eskinita` scene at `umaga` (morning), with a pandesal bike, a taho vendor and a cat going by. The court layout, toss and
+hop windows, balance, lives, the scene and all the words are in `games/piko/config.js`.
+
+### Luksong Baka
+
+One kid is the **baka**, bent over in the middle of the covered court. Run up, leap, plant your hands on their back and
+push yourself over. The baka straightens up a little after every clear, and changes stance after every round:
+**NAKAYUKO, KAMAY-SA-TUHOD, BABA, TAYO** (crouched, hands on knees, bent at the waist, standing with arms up).
+
+| Press | When | Keys | Mouse / touch |
+| --- | --- | --- | --- |
+| Talon (leap) | At the green mark on the floor | Space, Enter, WASD or arrows | Click or tap anywhere |
+| Tulak (push) | When the ring closes on the baka's back | Same | Same |
+
+- NAKAYUKO needs only the leap; the push comes by itself. From KAMAY-SA-TUHOD on you need both.
+- Two clean presses are a **LAMPAS!** or **LUSOT!** and build the combo. One that is a little off is a **DAPLIS!**: you graze
+  the baka's back in slow motion. It still counts, but not for the combo.
+- Too early, too late or no push at all is a **BAGSAK!** and costs a buhay. Three and the run is over.
+- Twelve clean vaults in a row (**SALBA!**) win one back.
+- After TAYO the baka stands on blocks, higher each round, while the run-up gets faster and the timing tighter.
+
+It is played in the `covered-court` scene at `tanghali` (noon), with a buko stand, and a tricycle and a sorbetes cart going by. Stances,
+heights, timing windows, run-up speed, lives, the scene and all the words are in `games/luksong-baka/config.js`.
 
 ### Chinese Garter
 
@@ -314,7 +361,7 @@ down in this shape to leave room for the phone interface at the top.
 | `?seed=abc` | The same run every time: spawns, upgrades, road layout |
 | `?aspect=9:16` | Start in the reel frame |
 
-| `?scene=plaza/hapon/taho,cat` | Try another look: setting / time / props (see [Scenery](#scenery)) |
+| `?scene=plaza/hapon/taho,cat` | Try another look: setting / time / props / signs (see [Scenery](#scenery)) |
 | `?scene=off` | The game's own original street |
 
 Example: `games/survivor-arena/index.html?bot=1&aspect=9:16`
@@ -324,7 +371,7 @@ Example: `games/survivor-arena/index.html?bot=1&aspect=9:16`
 Any game can be moved to another place, time of day and weather with one line in its `config.js`:
 
 ```js
-scene: { setting: 'plaza', time: 'hapon', props: ['jeepney', 'taho', 'cat'] },
+scene: { setting: 'kanto', time: 'hapon', props: ['fishball', 'jeepney', 'cat'], signs: ['aling-nena', 'kilig', 'load'] },
 ```
 
 Only the look changes. A game with no `scene` line keeps the street it has always had.
@@ -347,26 +394,58 @@ Only the look changes. A game with no `scene` line keeps the street it has alway
 | `gabi` | Night: moon, stars, lit windows and lamps |
 | `ulan` | Overcast, rain and puddles. Add it to any time: `'gabi+ulan'` is a rainy night |
 
-`props` is who passes by: `jeepney`, `tricycle`, `taho`, `sorbetes`, `balut`, `cat`, plus `laundry` (hanging) and `kids`
-(drawing with chalk). At most four pass at once, whatever the list says.
+`props` is who is around:
 
-Set now: **Sipa** at the plaza at hapon, **Luksong Tinik** in the probinsya at umaga, and **Tumba Lata** in an eskinita on a
-rainy night. To try a look first, add it to the address: `games/holen/index.html?scene=baybayin/hapon/sorbetes`.
+| `props` | |
+| --- | --- |
+| Passing by | `jeepney`, `tricycle`, `cat`, and the vendors `taho`, `sorbetes` (dirty ice cream), `balut`, `mais` (corn on the coals), `pandesal` (by bike) |
+| Standing | `fishball` (with kwek-kwek), `bananacue` (with turon), `buko`, `halohalo`, `softdrinks` (crates), `beer` (cases) |
+| Extras | `laundry` (hanging), `kids` (drawing with chalk) |
+
+- At most four are on screen at once, and at most three of those are stalls, whatever the list says.
+- `tinda` means whatever is sold at that hour: pandesal and taho at umaga, halo-halo and sorbetes at tanghali, fishball,
+  banana cue and mais at hapon, balut and fishball at gabi.
+- `'fishball@-300'` says where a stall stands: 0 is the middle of the backdrop, minus is left. Use it to keep a stall away
+  from where the action is.
+
+`signs` is what hangs in the background. Each place has its own spots for them.
+
+| `signs` | What it says |
+| --- | --- |
+| `aling-nena`, `mang-berto` | Store boards: "Aling Nena Store", "Tindahan ni Mang Berto" |
+| `bubuyum` | Fried chicken by a bee in a salakot: "Bubuyum. Pritong manok, bzzz!" |
+| `8-12` | "8-12 Mini-Mini Mart. Bukas hanggang antok" |
+| `kilig`, `teleponggoy` | Tarps for a soda, "Kilig Kola", and a phone company run by a monkey, "Teleponggoy" |
+| `barangay`, `liga`, `court` | Tarps: "Barangay Masaya", "Liga ng Barangay", "Court ng Bayan. Bawal ang pikon" |
+| `load`, `labada`, `yelo` | "May Load Dito", "Labada 20/kilo", "Ice Dito" |
+| `ihi` | "Bawal Umihi Dito. Multa: 1 pandesal" |
+| `halalan` | Old election posters of Kapitan Pangako, Kagawad Kaway and Konsehal Ngiti |
+
+> **Invented names only.** Every sign and cart uses a made-up name or plain words. Never add a real company, product, logo,
+> slogan, mascot, party or candidate, or a name spelled almost like one, because the videos are posted publicly. Check a new
+> name with a quick web search first. If in doubt, invent something sillier.
+
+Set now: **Piko** in the eskinita at umaga, **Luksong Baka** in the covered court at tanghali, **Sipa** at the plaza at hapon, **Luksong Tinik** in the probinsya
+at umaga, and **Tumba Lata** in an eskinita on a
+rainy night. To try a look first, add it to the address as setting / time / props / signs:
+`games/chinese-garter/index.html?scene=palengke/tanghali/fishball,buko/barangay,kilig,load`.
 
 How it stays out of the way of the game:
 
 - It is drawn first: background, then props, then light and rain, then the game and its HUD on top.
 - It is a pure function of the clock and keeps nothing between frames. It has its own fixed numbers for who passes and when,
   and never touches a game's random numbers, so the same seed still gives the same run.
-- Walls, ground and props are painted once per light into cached canvases.
+- Walls, signs, ground and props are painted once per light into cached canvases. Signs are part of the backdrop, so they cost
+  nothing per frame.
 - In the two driving games it replaces what is on the horizon. Gabi ng Aswang is seen from above, so there it changes the
   ground, light and rain, and has no props. In Sari-sari Tindera it is the view through the store window.
 
-To add a place, add an entry to `SETTINGS` in `engine/scenery.js`; a new passer-by is an entry in `KINDS` in `engine/props.js`.
+To add a place, add an entry to `SETTINGS` in `engine/scenery.js`; a new vendor or passer-by is an entry in `KINDS`
+in `engine/props.js`, and a new sign is an entry in `KARATULA` in `engine/scenery.js`.
 
 ## Sound
 
-Every sound is made in the browser with WebAudio; there are no sound files. All twelve games share one library of
+Every sound is made in the browser with WebAudio; there are no sound files. All fourteen games share one library of
 effects (`engine/sfx.js`), so a near miss, a coin or a game over sounds the same everywhere. **M** mutes everything.
 
 **Change the volume** in `engine/sfx-config.js`, then reload the game:
@@ -409,8 +488,13 @@ node record.js --game sipa --seed sim32 --start 161.7
 node record.js --game holen --seed sim12 --start 167.05
 node record.js --game taguan --seed sim11 --start 177.21
 node record.js --game chinese-garter --seed sim52 --start 86.98
+node record.js --game luksong-baka --seed sim56 --start 91.06
+node record.js --game piko --seed sim7 --start 167.93
 node record.js --game sipa --seed sim32 --start 62 --seconds 30 --out scenery-demo
+node record.js --game luksong-baka --seed sim11 --start 18 --seconds 30 --out props-pack-demo
 ```
+
+The brand trailer is made with `node record.js --trailer trailer-config`, see [Trailer](#trailer).
 
 The first line records Gabi ng Aswang, the second records Harurot Habal (`demo/neon-dash-demo.mp4`, about
 89 MB: the last stretch of a long run, past 3:00 and into the crash). The third does the same for
@@ -423,8 +507,11 @@ records Agawan Base (`demo/agawan-base-demo.mp4`, about 93 MB, ending on the fin
 (`demo/sipa-demo.mp4`, about 90 MB, past 200 kicks and ending on the final drop). The tenth
 records Holen (`demo/holen-demo.mp4`, about 90 MB, full of doubles and triples and ending on the last sablay). The eleventh records Taguan
 (`demo/taguan-demo.mp4`, about 88 MB, late rounds with many last-second saves). The twelfth records Chinese Garter
-(`demo/chinese-garter-demo.mp4`, about 91 MB, the climb from LEEG to TAAS-KAMAY and the last sabit). The last one is a 30-second look at
-Sipa in its plaza scene (`demo/scenery-demo.mp4`). All the clips are bot footage with the
+(`demo/chinese-garter-demo.mp4`, about 91 MB, the climb from LEEG to TAAS-KAMAY and the last sabit). The thirteenth records Luksong Baka
+(`demo/luksong-baka-demo.mp4`, about 90 MB, the climb through BABA to TAYO and the last bagsak). The fourteenth records Piko
+(`demo/piko-demo.mp4`, about 90 MB, the far boxes, LANGIT and the last fault). The last two are 30-second looks at
+the scenery: Sipa in its plaza (`demo/scenery-demo.mp4`), and the food and signs around Luksong Baka's court
+(`demo/props-pack-demo.mp4`). All the clips are bot footage with the
 game's own sound.
 
 The game's own music and effects are recorded in time with the picture and raised to a normal video loudness. Add
@@ -476,6 +563,8 @@ prints how long each lasted. Use it after changing a game's `config.js`. Results
 
 | Game | Runs | Shortest to longest | Median | Reached 3:00 |
 | --- | --- | --- | --- | --- |
+| Piko | 60 | 1:24 to 3:40 | 3:00 | 29 of 60 |
+| Luksong Baka | 60 | 2:05 to 3:37 | 3:05 | 34 of 60 |
 | Chinese Garter | 60 | 1:36 to 3:34 | 3:04 | 34 of 60 |
 | Taguan | 60 | 2:17 to 3:41 | 3:08 | 38 of 60 |
 | Holen | 60 | 1:13 to 4:14 | 3:00 | 31 of 60 |
@@ -490,6 +579,19 @@ prints how long each lasted. Use it after changing a game's `config.js`. Results
 | Gabi ng Aswang | 12 | 2:15 to 3:36 | 3:13 | 8 of 12 |
 
 That measures the bots; people will differ.
+
+## Trailer
+
+`tools/trailer/` is an animated 64-second trailer for Tara Laro, with real gameplay, music and Tagalog subtitles. Open
+`tools/trailer/index.html` to watch it, or run this in `tools` to save `demo/tara-laro-trailer.mp4`:
+
+```
+node record.js --trailer trailer-config
+```
+
+It has a slot for your own voice in every beat, and one config file holds the whole script, so a copy of it makes a trailer
+for a single game. The file names to record and the config fields are in
+[tools/trailer/README.md](tools/trailer/README.md).
 
 ## Structure
 
@@ -514,11 +616,13 @@ engine/
   app.js                 ties it all together
   scenery.js             places a game can be set in, and the `scene` hook
   timeofday.js           light, night and rain for the scenery
-  props.js               jeepneys, vendors and cats passing in the background
+  props.js               jeepneys, food carts, vendors and cats in the background
 games/
   games.js               list of games shown in the launcher
   covers.js              the launcher's card pictures, drawn in code
   wika.js                menu words and menus shared by every game
+  piko/                  same file layout as below
+  luksong-baka/          same file layout as below
   chinese-garter/        same file layout as below
   taguan/                same file layout as below
   holen/                 same file layout as below, plus physics.js (rolling and collisions)
@@ -540,6 +644,7 @@ games/
     bot.js               the auto-play AI
 brand/                   logo, icon and Facebook pictures; out/ holds the PNGs
 tools/                   recorder, simulator and brand export (optional)
+  trailer/               the animated trailer, its script and voice slots
 demo/                    recorder output (ignored by git)
 ```
 

@@ -3,6 +3,7 @@
  *   node record.js                            60s vertical 1080x1920 MP4
  *   node record.js --size 1920x1080 --start 0
  *   node record.js --silent                   no sound, to add your own music
+ *   node record.js --trailer trailer-config   the whole trailer in tools/trailer/, with your voice files
  *   node record.js --frames                   JPEG sequence instead of MP4 (sound as a WAV)
  *
  * Offline rendering: the game is stepped exactly 1/fps per captured frame, so the
@@ -10,9 +11,10 @@
 'use strict';
 const fs = require('fs');
 const path = require('path');
-const { ROOT, options, launch, openGame } = require('./browser');
+const { ROOT, options, launch, openGame, openTrailer } = require('./browser');
 const { writeMp4 } = require('./mp4');
 const sound = require('./sound');
+const voice = require('./trailer/voice');
 
 const opt = options({
   game: 'survivor-arena',
@@ -24,21 +26,28 @@ const opt = options({
   mbps: 12,
   silent: false,     // leave the game's sound out
   frames: false,     // force the image-sequence fallback
+  trailer: '',       // a config in tools/trailer (without .js) to record instead of a game
   out: '',           // file name without extension, inside /demo
 });
+
+if (opt.trailer && !process.argv.includes('--start')) opt.start = 0;
 
 (async () => {
   const [width, height] = opt.size.split('x').map(Number);
   if (!width || !height || width % 2 || height % 2) throw new Error('--size must be WIDTHxHEIGHT with even numbers');
   if (60 % opt.fps) throw new Error('--fps must divide 60 (30 or 60)');
-  const total = Math.round(opt.seconds * opt.fps), stepsPerFrame = 60 / opt.fps;
   const demo = path.join(ROOT, 'demo');
-  const base = path.join(demo, opt.out || opt.game + '-demo');
   fs.mkdirSync(demo, { recursive: true });
 
   const browser = await launch();
   try {
-    const page = await openGame(browser, { game: opt.game, width, height, params: { bot: '1', seed: opt.seed } });
+    const page = opt.trailer ? await openTrailer(browser, { config: opt.trailer, width, height }) : await openGame(browser, { game: opt.game, width, height, params: { bot: '1', seed: opt.seed } });
+    if (opt.trailer) {
+      const show = await voice.add(page); // the recordings first: a long one makes its beat longer
+      if (!process.argv.includes('--seconds')) opt.seconds = show.seconds - opt.start;
+      opt.out = opt.out || show.out;
+    }
+    const total = Math.round(opt.seconds * opt.fps), stepsPerFrame = 60 / opt.fps, base = path.join(demo, opt.out || opt.game + '-demo');
     const reached = await page.evaluate((start) => {
       const app = window.__arcade, play = app.scenes.stack[0];
       while (play.t < start && !play.dead) app.step(1, false);
@@ -56,7 +65,7 @@ const opt = options({
       return null;
     }, width, height, opt.fps, opt.mbps * 1e6);
 
-    console.log(`Recording ${opt.seconds}s of ${opt.game} at ${width}x${height} ${opt.fps}fps, seed "${opt.seed}", from ${opt.start}s (${codec ? 'MP4, ' + codec : 'JPEG frames'})`);
+    console.log(`Recording ${opt.seconds}s of ${opt.trailer || opt.game} at ${width}x${height} ${opt.fps}fps${opt.trailer ? '' : `, seed "${opt.seed}"`}, from ${opt.start}s (${codec ? 'MP4, ' + codec : 'JPEG frames'})`);
     if (!opt.silent) await sound.start(page, opt.seconds);
     const progress = (n) => { if (n % (opt.fps * 10) === 0) console.log(`  ${n}/${total} frames`); };
     let output, track = null;
@@ -134,7 +143,7 @@ const opt = options({
 
     const end = await page.evaluate(() => { const p = window.__arcade.scenes.stack[0]; return { t: p.t, dead: p.dead, status: p.status ? p.status() : `wave ${p.waveNo}, level ${p.level}` }; });
     const size = codec ? ` (${(fs.statSync(output).size / 1e6).toFixed(1)} MB)` : '';
-    console.log(`Clip ends at ${end.t.toFixed(1)}s in-game: ${end.status}, ${end.dead ? 'bot died' : 'bot alive'}`);
+    console.log(opt.trailer ? `Trailer ends at ${end.t.toFixed(1)}s: ${end.status}` : `Clip ends at ${end.t.toFixed(1)}s in-game: ${end.status}, ${end.dead ? 'bot died' : 'bot alive'}`);
     console.log(track ? `Sound: raised x${track.gain.toFixed(1)} to normal video loudness, peak ${track.peak.toFixed(2)}` : 'Sound: none (--silent)');
     console.log(`Browser console problems: ${page.problems.length}`);
     page.problems.forEach((p) => console.log('  ' + p));

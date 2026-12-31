@@ -67,7 +67,7 @@ TL.CONFIG = {
   },
 
   // Where and when it is played: looks only (engine/scenery.js). Remove the line for the plain kanto.
-  scene: { setting: 'eskinita', time: 'gabi+ulan', props: ['balut', 'cat', 'laundry'] },
+  scene: { setting: 'eskinita', time: 'gabi+ulan', props: ['fishball', 'softdrinks', 'balut', 'cat', 'laundry'], signs: ['8-12', 'bubuyum', 'yelo'] },
 
   // The afternoon wears on: a tint laid over the street
   sky: [
