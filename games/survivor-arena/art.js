@@ -345,12 +345,14 @@
   for (let y = 180; y < A.h; y += 250) props.push({ kind: 'niyog', x: -130, y, k: 1.2 }, { kind: 'balete', x: A.w + 140, y, k: 1.2 });
 
   Art.ground = (ctx, rect, grid, p, heat, time) => {
+    // Seen from straight above there is no horizon: a scene here changes the ground, the light and the weather.
+    const tanawin = DA.scenery.draw(ctx, C.scene, { rect, foot: -42000, t: time });
     const tile = DA.sprite('damuhan', 240, (g) => { // moonlit grass
       const r = new DA.RNG('damo');
       g.fillStyle = '#0d1c2a'; g.fillRect(-120, -120, 240, 240);
       for (let i = 0; i < 260; i++) { g.strokeStyle = r.pick(['#142a34', '#112534', '#18323a', '#0a1622']); const x = r.range(-112, 112), y = r.range(-108, 112); line(g, 2, x, y, x + r.range(-3, 3), y - r.range(3, 9)); }
     });
-    for (let y = Math.floor(rect.y / 240) * 240; y < rect.y + rect.h; y += 240) for (let x = Math.floor(rect.x / 240) * 240; x < rect.x + rect.w; x += 240) ctx.drawImage(tile.canvas, x, y, 241, 241);
+    if (!tanawin) for (let y = Math.floor(rect.y / 240) * 240; y < rect.y + rect.h; y += 240) for (let x = Math.floor(rect.x / 240) * 240; x < rect.x + rect.w; x += 240) ctx.drawImage(tile.canvas, x, y, 241, 241);
     DA.glow(ctx, p.x, p.y, 620, heat > 0.5 ? '#8a1c1c' : '#2f4f86', 0.55);
     for (const o of props) if (o.x > rect.x - 170 && o.x < rect.x + rect.w + 170 && o.y > rect.y - 170 && o.y < rect.y + rect.h + 170) DA.drawSprite(ctx, scenery(o.kind), o.x, o.y, o.k);
     // Grass tufts sit on the engine's warp grid, so blasts and footsteps ripple through them.

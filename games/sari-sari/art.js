@@ -143,7 +143,7 @@
   };
 
   /** Street outside: only the part seen through the window. */
-  Art.street = (ctx, view, L, i) => layer(ctx, view, 'street' + i, (g) => {
+  Art.street = (ctx, view, L, i, t = 0) => DA.scenery.draw(ctx, C.scene, { rect: { x: L.x - PAD, y: -PAD, w: L.w + PAD * 2, h: L.counterY + PAD }, foot: L.counterY - 170, cx: L.x + L.w / 2, t, k: 0.72, w: Math.ceil((L.w + PAD * 2 + 200) / 0.72), h: 640, puddles: false }) || layer(ctx, view, 'street' + i, (g) => {
     const z = C.phases[i], x0 = L.x - PAD, w = L.w + PAD * 2, base = L.counterY, r = new DA.RNG('kanto'), hy = base - 200;
     const sky = g.createLinearGradient(0, L.winY, 0, hy); sky.addColorStop(0, z.top); sky.addColorStop(1, z.low);
     g.fillStyle = sky; g.fillRect(x0, -PAD, w, base + PAD);

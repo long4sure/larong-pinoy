@@ -266,7 +266,21 @@
 
   // Everything that stands still is painted once: one wide sheet, one draw per frame.
   const WALL = -58; // where the sidewalk meets the houses
-  let kanto = null;
+  let kanto = null, guhit = null;
+  /** What belongs to the game itself: it stays wherever the game is set. */
+  const marka = (g) => {
+    // Chalk: the circle you play in, the barkada's tally, a piko and a sun
+    const r = new DA.RNG('tisa'), line = (pts, wide) => { for (let q = 0; q < 3; q++) seg(g, q ? 'rgba(255,253,242,0.6)' : P.chalk, q ? wide * 0.6 : wide, ...pts.map((v) => v + r.range(-2, 2))); };
+    const ringAt = (x, y, a, b, w) => { const pts = []; for (let i = 0; i <= 40; i++) pts.push(x + Math.cos((i / 40) * TAU) * a, y + Math.sin((i / 40) * TAU) * b); line(pts, w); };
+    ringAt(0, 22, 292, 54, 7);
+    g.globalAlpha = 0.8;
+    for (let i = 0; i < 3; i++) { const x = -262 + i * 78, y = 128; for (let k = 0; k < 4; k++) line([x + k * 13, y - 18, x + k * 13 - 3, y + 18], 5); line([x - 11, y + 12, x + 50, y - 12], 5); } // lima, sampu, labinlima
+    for (let i = 0; i < 8; i++) { const two = i === 2 || i === 5; for (const q of two ? [-1, 1] : [0]) { const x = -196 + i * 62, y = 262 + q * 31; line([x - 30, y - 30, x + 30, y - 30, x + 30, y + 30, x - 30, y + 30, x - 30, y - 30], 5); DA.text(g, String(i + 1 + (i > 2 ? 1 : 0) + (i > 5 ? 1 : 0) + (q > 0 ? 1 : 0)), x, y, { size: 3.6, align: 'center', color: P.chalk }); } } // piko
+    for (const x of [-440, 470]) { ringAt(x, 190, 34, 34, 5); for (let i = 0; i < 8; i++) { const a = (i / 8) * TAU; line([x + Math.cos(a) * 46, 190 + Math.sin(a) * 46, x + Math.cos(a) * 64, 190 + Math.sin(a) * 64], 5); } }
+    g.globalAlpha = 1;
+    [[268, 176, 0.5, '#e63946'], [300, 186, 0.9, '#e63946'], [-310, 226, -0.6, '#3aa655'], [-344, 236, -0.2, '#ff8c1a']].forEach(([x, y, a, c]) => tsinelas(g, x, y, a, c, 1.15));
+    stamp(g, aso(), 168, 146, 1.35);
+  };
   const pinta = () => paint(1640, 1400, 1.5, (g) => {
     g.translate(0, -560); // y = 0 is where the player stands
     const far = new DA.RNG('likod');
@@ -285,20 +299,14 @@
     // The road
     g.save(); g.beginPath(); g.rect(-820, WALL + 52, 1640, 700); g.clip(); g.translate(0, WALL + 52); const s = slab();
     for (let y = 0; y < 700; y += 420) for (let x = -840; x < 820; x += 420) g.drawImage(s.c, x, y, 421, 421); g.restore();
-    // Chalk: the circle you play in, the barkada's tally, a piko and a sun
-    const r = new DA.RNG('tisa'), line = (pts, wide) => { for (let q = 0; q < 3; q++) seg(g, q ? 'rgba(255,253,242,0.6)' : P.chalk, q ? wide * 0.6 : wide, ...pts.map((v) => v + r.range(-2, 2))); };
-    const ringAt = (x, y, a, b, w) => { const pts = []; for (let i = 0; i <= 40; i++) pts.push(x + Math.cos((i / 40) * TAU) * a, y + Math.sin((i / 40) * TAU) * b); line(pts, w); };
-    ringAt(0, 22, 292, 54, 7);
-    g.globalAlpha = 0.8;
-    for (let i = 0; i < 3; i++) { const x = -262 + i * 78, y = 128; for (let k = 0; k < 4; k++) line([x + k * 13, y - 18, x + k * 13 - 3, y + 18], 5); line([x - 11, y + 12, x + 50, y - 12], 5); } // lima, sampu, labinlima
-    for (let i = 0; i < 8; i++) { const two = i === 2 || i === 5; for (const q of two ? [-1, 1] : [0]) { const x = -196 + i * 62, y = 262 + q * 31; line([x - 30, y - 30, x + 30, y - 30, x + 30, y + 30, x - 30, y + 30, x - 30, y - 30], 5); DA.text(g, String(i + 1 + (i > 2 ? 1 : 0) + (i > 5 ? 1 : 0) + (q > 0 ? 1 : 0)), x, y, { size: 3.6, align: 'center', color: P.chalk }); } } // piko
-    for (const x of [-440, 470]) { ringAt(x, 190, 34, 34, 5); for (let i = 0; i < 8; i++) { const a = (i / 8) * TAU; line([x + Math.cos(a) * 46, 190 + Math.sin(a) * 46, x + Math.cos(a) * 64, 190 + Math.sin(a) * 64], 5); } }
-    g.globalAlpha = 1;
-    [[268, 176, 0.5, '#e63946'], [300, 186, 0.9, '#e63946'], [-310, 226, -0.6, '#3aa655'], [-344, 236, -0.2, '#ff8c1a']].forEach(([x, y, a, c]) => tsinelas(g, x, y, a, c, 1.15));
-    stamp(g, aso(), 168, 146, 1.35);
+    marka(g);
   });
   Art.street = (ctx, play, rect) => {
     const { x, y, w, h } = rect, T = play.real;
+    if (DA.scenery.draw(ctx, C.scene, { rect, foot: WALL, t: T, k: 1.3, w: 1280, h: 730 })) {
+      if (!guhit) guhit = paint(1640, 1400, 1.5, (g) => { g.translate(0, -560); marka(g); });
+      return ctx.drawImage(guhit.c, -guhit.w / 2, 560 - guhit.h, guhit.w, guhit.h);
+    }
     ctx.drawImage(gradient().canvas, x, -1010, w, 960); if (y < -1009) { ctx.fillStyle = '#2f9df0'; ctx.fillRect(x, y, w, -1009 - y); }
     oval(ctx, x + w * 0.76, -800, 52, 52, '#fff3a8');
     for (let i = 0; i < 5; i++) stamp(ctx, ulap(), ((i * 410 + T * 9) % 1900) - 950, -700 - (i % 3) * 90, 1.05);

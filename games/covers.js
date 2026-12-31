@@ -90,6 +90,20 @@
       g.save(); g.translate(478, 232); g.rotate(0.2); rect(g, '#2a1a14', -6, -148, 12, 156, 4); rect(g, '#d9b45a', -3, -145, 6, 150, 2); shape(g, '#2a1a14', 2, -148, 76, -134, 62, -108, 76, -82, 2, -88); shape(g, '#e63946', 6, -142, 67, -130, 55, -108, 67, -88, 6, -94); g.restore(); // the flag
       bata(g, 424, 326, 1.42, '#ffd23f', '#e63946', [-40, -40, 42, -72], [-26, -14, 24, 0]);
     },
+    'chinese-garter'(g) {
+      sky(g, '#2f9df0', '#8fd4ff', '#fff0c4');
+      oval(g, 320, 74, 40, 40, '#fff3a8'); for (const [x, y] of [[150, 64], [184, 54], [220, 66]]) oval(g, x, y, 34, 16, '#ffffff');
+      palm(g, 34, 224, 0.85, '#2f7a4a'); palm(g, 612, 226, 0.88, '#2f7a4a');
+      for (const [x, wall, roof] of [[84, '#8ccdb0', '#b5654a'], [250, '#f2d27a', '#5f8f9c'], [420, '#ffb7c8', '#a9b3b8']]) { rect(g, wall, x, 140, 134, 84); shape(g, roof, x - 14, 144, x + 10, 112, x + 124, 112, x + 148, 144); rect(g, '#7a5234', x + 84, 162, 34, 62); rect(g, '#5b3f2e', x + 18, 158, 50, 36); }
+      rect(g, '#cdc3b2', 0, 220, 640, 140); banderitas(g, 4, 20);
+      const band = (y, dip) => { for (const [c, w, d] of [['#2a1a14', 15], ['#ff3f8f', 9], ['#ffd23f', 9, [14, 22]]]) { g.strokeStyle = c; g.lineWidth = w; g.setLineDash(d || []); g.beginPath(); g.moveTo(112, y); g.quadraticCurveTo(320, y + dip, 528, y); g.stroke(); } g.setLineDash([]); };
+      band(196, 10);
+      bata(g, 112, 332, 1.35, '#4cc3f0', '#3b3b4a', [-30, -104, 26, -104], [-18, 0, 18, 0]); bata(g, 528, 332, 1.35, '#2fa58a', '#5a3a7a', [-26, -104, 30, -104], [-18, 0, 18, 0]); // hands up: taas-kamay
+      bata(g, 320, 196, 1.3, '#ffd23f', '#e63946', [-54, -92, 54, -92], [-48, -14, 48, -22]);
+      band(212, 12);
+      g.globalAlpha = 0.3; oval(g, 320, 336, 48, 9, '#2a1a14'); g.globalAlpha = 1;
+      for (const s of [-1, 1]) for (const [y, w] of [[250, 30], [276, 44], [302, 30]]) line(g, '#ffffffcc', 6, 320 + s * 26, y, 320 + s * (26 + w), y);
+    },
     'luksong-tinik'(g) {
       sky(g, '#2f9df0', '#8fd4ff', '#fff0c4');
       oval(g, 84, 70, 34, 34, '#fff3a8'); for (const [x, y] of [[470, 66], [506, 56], [544, 68]]) oval(g, x, y, 36, 17, '#ffffff');

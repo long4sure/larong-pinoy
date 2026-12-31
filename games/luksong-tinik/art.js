@@ -274,7 +274,22 @@
 
   // Everything that stands still is painted once: one wide sheet, one draw per frame.
   const WALL = -58; // where the sidewalk meets the houses
-  let kanto = null;
+  let kanto = null, guhit = null;
+  /** What belongs to the game itself: it stays wherever the game is set. */
+  const marka = (g) => {
+    // Chalk: the run-up line, a piko and a sun
+    const r = new DA.RNG('tisa'), line = (pts, wide) => { for (let q = 0; q < 3; q++) seg(g, q ? 'rgba(255,253,242,0.6)' : P.chalk, q ? wide * 0.6 : wide, ...pts.map((v) => v + r.range(-2, 2))); };
+    const walk = []; for (let x = -640; x <= 640; x += 26) walk.push(x, 34); line(walk, 7);
+    g.globalAlpha = 0.78;
+    for (let i = 0; i < 8; i++) { const two = i === 2 || i === 5; for (const q of two ? [-1, 1] : [0]) { const x = -196 + i * 62, y = 210 + q * 31; line([x - 30, y - 30, x + 30, y - 30, x + 30, y + 30, x - 30, y + 30, x - 30, y - 30], 5); DA.text(g, String(i + 1 + (i > 2 ? 1 : 0) + (i > 5 ? 1 : 0) + (q > 0 ? 1 : 0)), x, y, { size: 3.6, align: 'center', color: P.chalk }); } } // piko
+    for (const x of [-430, 470]) { const pts = []; for (let i = 0; i <= 20; i++) pts.push(x + Math.cos((i / 20) * TAU) * 34, 190 + Math.sin((i / 20) * TAU) * 34); line(pts, 5); for (let i = 0; i < 8; i++) { const a = (i / 8) * TAU; line([x + Math.cos(a) * 46, 190 + Math.sin(a) * 46, x + Math.cos(a) * 64, 190 + Math.sin(a) * 64], 5); } }
+    g.globalAlpha = 1;
+    [[-300, 118, 0.5, '#e63946'], [-268, 128, 0.9, '#e63946'], [330, 112, -0.6, '#3aa655'], [366, 122, -0.2, '#ff8c1a']].forEach(([x, y, a, c]) => tsinelas(g, x, y, a, c, 1.15));
+    stamp(g, aso(), 150, 128, 1.35);
+    // Height marks on a bamboo pole
+    rr(g, -9, WALL + 6 - 392, 18, 392, 6, '#d9b45a', 3.5); for (let y = 40; y < 390; y += 58) seg(g, '#8a6a2a', 4, -8, WALL + 6 - y, 8, WALL + 6 - y);
+    for (let c = 50; c <= 250; c += 50) { const y = -c / C.cm; seg(g, INK, 9, -14, y, 14, y); seg(g, P.chalk, 5, -14, y, 14, y); DA.text(g, String(c), 38, y, { size: 2.6, align: 'center', color: '#ffffff', outline: true }); }
+  };
   const pinta = () => paint(1640, 1400, 1.5, (g) => {
     g.translate(0, -560); // y = 0 is the ground the runner uses
     const far = new DA.RNG('likod');
@@ -293,21 +308,14 @@
     // The road
     g.save(); g.beginPath(); g.rect(-820, WALL + 52, 1640, 700); g.clip(); g.translate(0, WALL + 52); const s = slab();
     for (let y = 0; y < 700; y += 420) for (let x = -840; x < 820; x += 420) g.drawImage(s.c, x, y, 421, 421); g.restore();
-    // Chalk: the run-up line, a piko and a sun
-    const r = new DA.RNG('tisa'), line = (pts, wide) => { for (let q = 0; q < 3; q++) seg(g, q ? 'rgba(255,253,242,0.6)' : P.chalk, q ? wide * 0.6 : wide, ...pts.map((v) => v + r.range(-2, 2))); };
-    const walk = []; for (let x = -640; x <= 640; x += 26) walk.push(x, 34); line(walk, 7);
-    g.globalAlpha = 0.78;
-    for (let i = 0; i < 8; i++) { const two = i === 2 || i === 5; for (const q of two ? [-1, 1] : [0]) { const x = -196 + i * 62, y = 210 + q * 31; line([x - 30, y - 30, x + 30, y - 30, x + 30, y + 30, x - 30, y + 30, x - 30, y - 30], 5); DA.text(g, String(i + 1 + (i > 2 ? 1 : 0) + (i > 5 ? 1 : 0) + (q > 0 ? 1 : 0)), x, y, { size: 3.6, align: 'center', color: P.chalk }); } } // piko
-    for (const x of [-430, 470]) { const pts = []; for (let i = 0; i <= 20; i++) pts.push(x + Math.cos((i / 20) * TAU) * 34, 190 + Math.sin((i / 20) * TAU) * 34); line(pts, 5); for (let i = 0; i < 8; i++) { const a = (i / 8) * TAU; line([x + Math.cos(a) * 46, 190 + Math.sin(a) * 46, x + Math.cos(a) * 64, 190 + Math.sin(a) * 64], 5); } }
-    g.globalAlpha = 1;
-    [[-300, 118, 0.5, '#e63946'], [-268, 128, 0.9, '#e63946'], [330, 112, -0.6, '#3aa655'], [366, 122, -0.2, '#ff8c1a']].forEach(([x, y, a, c]) => tsinelas(g, x, y, a, c, 1.15));
-    stamp(g, aso(), 150, 128, 1.35);
-    // Height marks on a bamboo pole
-    rr(g, -9, WALL + 6 - 392, 18, 392, 6, '#d9b45a', 3.5); for (let y = 40; y < 390; y += 58) seg(g, '#8a6a2a', 4, -8, WALL + 6 - y, 8, WALL + 6 - y);
-    for (let c = 50; c <= 250; c += 50) { const y = -c / C.cm; seg(g, INK, 9, -14, y, 14, y); seg(g, P.chalk, 5, -14, y, 14, y); DA.text(g, String(c), 38, y, { size: 2.6, align: 'center', color: '#ffffff', outline: true }); }
+    marka(g);
   });
   Art.street = (ctx, play, rect) => {
     const { x, y, w, h } = rect, T = play.real;
+    if (DA.scenery.draw(ctx, C.scene, { rect, foot: WALL, t: T, k: 1.3, w: 1280, h: 730 })) {
+      if (!guhit) guhit = paint(1640, 1400, 1.5, (g) => { g.translate(0, -560); marka(g); });
+      return ctx.drawImage(guhit.c, -guhit.w / 2, 560 - guhit.h, guhit.w, guhit.h);
+    }
     ctx.drawImage(gradient().canvas, x, -1010, w, 960); if (y < -1009) { ctx.fillStyle = '#2f9df0'; ctx.fillRect(x, y, w, -1009 - y); }
     oval(ctx, x + w * 0.76, -800, 52, 52, '#fff3a8');
     for (let i = 0; i < 5; i++) stamp(ctx, ulap(), ((i * 410 + T * 9) % 1900) - 950, -700 - (i % 3) * 90, 1.05);

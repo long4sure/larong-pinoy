@@ -219,7 +219,7 @@
     if (play.demo) { ctx.fillStyle = '#16144a'; ctx.fillRect(rect.x, rect.y, rect.w, rect.h); } else ctx.drawImage(s.canvas, x - w / 2, y - w / 2, w, w);
     ctx.globalAlpha = 1; const b = play.base;
     DA.glow(ctx, b.x + 44, b.y - 224, 60, '#fff0a0', 0.35 + dark * 0.8); DA.glow(ctx, b.x + 20, b.y - 30, 170, '#ffdf80', dark * 0.42); // the lamp
-    DA.glow(ctx, -168, b.y + (C.field.far - 14 - b.y) * (play.demo ? 1 : C.scene(h)) - 196, 130, P.moon, dark * 1.1); // and the moon
+    DA.glow(ctx, -168, b.y + (C.field.far - 14 - b.y) * (play.demo ? 1 : C.spread(h)) - 196, 130, P.moon, dark * 1.1); // and the moon
     for (const s of play.spots) if (s.kind === 'tindahan') DA.glow(ctx, s.x, s.y - 78, 105, '#ffd070', dark * 0.5);
     if (!play.demo && play.state !== 'bilang') DA.glow(ctx, x, y, 190, '#fff6c8', dark * 0.28);
     const close = play.kids.some((k) => k.state === 'dash' && Math.hypot(k.x - b.x, k.y - b.y) < 230); // they are nearly home
@@ -307,7 +307,8 @@
   const buwan = () => DA.sprite('tg-buwan', 140, (g) => { oval(g, 0, 0, 52, 52, P.moon, 4); for (const [x, y, r] of [[-18, -14, 11], [16, 8, 14], [-8, 24, 7], [24, -22, 6]]) oval(g, x, y, r, r, '#f0d98a'); });
 
   Art.kalye = (ctx, play, rect) => {
-    const { x, y, w, h } = rect, sc = play.demo ? 1 : C.scene(play.heat), far = C.base.y + (C.field.far - 14 - C.base.y) * sc, edge = (C.field.w / 2) * sc + 26, T = play.real, HK = 0.5;
+    const { x, y, w, h } = rect, sc = play.demo ? 1 : C.spread(play.heat), far = C.base.y + (C.field.far - 14 - C.base.y) * sc, edge = (C.field.w / 2) * sc + 26, T = play.real, HK = 0.5;
+    if (DA.scenery.draw(ctx, C.scene, { rect, foot: far, t: T, k: 0.55, w: 2600, h: 760, edge, near: 170 - far, sun: [-168, 196] })) return;
     const s = slab(), y0 = Math.max(far, y);
     for (let gy = Math.floor(y0 / 420) * 420; gy < y + h; gy += 420) for (let gx = Math.floor(x / 420) * 420; gx < x + w; gx += 420) ctx.drawImage(s.c, gx, gy, 421, 421);
     if (y < far) { // evening sky, the big moon, and the row of houses at the end of the street

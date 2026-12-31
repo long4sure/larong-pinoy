@@ -2,9 +2,10 @@
 
 **TARA, LARO!** Mga laro ng araw-araw, gawa sa Pinas.
 
-Eleven Filipino arcade games on a small 2D browser engine with no dependencies. The menus and callouts are in
+Twelve Filipino arcade games on a small 2D browser engine with no dependencies. The menus and callouts are in
 Tagalog and light Taglish.
 
+- **Chinese Garter**: hop over the garter on the beat as it climbs from the knees to hands-up.
 - **Taguan**: hide-and-seek under a full moon. Spot the peeking kids and tag them before they touch the base.
 - **Holen**: street marbles. Aim, flick, and knock their marbles out of the chalk ring.
 - **Sipa**: the foot-juggling street game. Keep the sipa in the air and keep the count climbing.
@@ -35,6 +36,28 @@ Open `index.html` in a browser and pick a game. You can also open a game's own p
 
 In every game, P or Esc pauses (so does losing window focus), M mutes, and V turns the 9:16 reel frame
 on or off.
+
+### Chinese Garter
+
+Two kids hold the garter and you hop over it **on the beat**. Beats slide along the lane at the bottom; press when one
+sits in the ring. Clear enough patterns and the garter goes up a level:
+**TUHOD, HITA, BAYWANG, DIBDIB, LEEG, TAAS-KAMAY** (knee, thigh, waist, chest, neck, hands up).
+
+| Beat | Keys | Mouse / touch |
+| --- | --- | --- |
+| Talon (yellow, arrow up) | Space, Enter, or any key below | Click or tap anywhere |
+| Kaliwa / kanan (blue arrow) | A / D or left / right | Click or tap that half of the screen |
+| Kawit (pink hook with a tail) | Hold, let go at the end of the tail | Hold, let go at the end of the tail |
+
+- Green is a clean hop. Yellow is a **DAPLIS!**: your foot grazes the garter, it still counts, but not for the combo.
+- Too early, too late or the wrong side is a **SABIT!** and costs a buhay. Three and the run is over.
+- Seven patterns in a row without a sabit (**SALBA!**) win one back.
+- Side steps start at HITA, hooks at BAYWANG, and quick double hops at DIBDIB.
+- TAAS-KAMAY is the top, but the beat keeps getting faster and the timing tighter. Each extra round there is worth more.
+- The music plays on the same beat, so you can also play by ear.
+
+Garter heights, the patterns of each level, timing windows, tempo, lives and all the words are in
+`games/chinese-garter/config.js`.
 
 ### Taguan
 
@@ -291,11 +314,59 @@ down in this shape to leave room for the phone interface at the top.
 | `?seed=abc` | The same run every time: spawns, upgrades, road layout |
 | `?aspect=9:16` | Start in the reel frame |
 
+| `?scene=plaza/hapon/taho,cat` | Try another look: setting / time / props (see [Scenery](#scenery)) |
+| `?scene=off` | The game's own original street |
+
 Example: `games/survivor-arena/index.html?bot=1&aspect=9:16`
+
+## Scenery
+
+Any game can be moved to another place, time of day and weather with one line in its `config.js`:
+
+```js
+scene: { setting: 'plaza', time: 'hapon', props: ['jeepney', 'taho', 'cat'] },
+```
+
+Only the look changes. A game with no `scene` line keeps the street it has always had.
+
+| `setting` | What you see |
+| --- | --- |
+| `kanto` | The usual street: patchwork houses, a sari-sari store, wires and banderitas |
+| `palengke` | Wet market: a long roof, striped tarps, stalls of isda, gulay and prutas |
+| `plaza` | Stone church with two bell towers, acacias, lamp posts, benches, pigeons |
+| `baybayin` | Beach: sea with moving waves, bangka under sail, palms, umbrellas, nipa cottages |
+| `probinsya` | Rice fields under a volcano, a bahay kubo, a kalabaw, white egrets (fireflies at night) |
+| `eskinita` | Narrow alley: walls on both sides, spaghetti wires, laundry, drums of water |
+| `covered-court` | Barangay court: bleachers full of people, scoreboard, the ring |
+
+| `time` | Light |
+| --- | --- |
+| `umaga` | Morning gold, low sun |
+| `tanghali` | Bright noon (the default) |
+| `hapon` | Orange dusk, lamps coming on |
+| `gabi` | Night: moon, stars, lit windows and lamps |
+| `ulan` | Overcast, rain and puddles. Add it to any time: `'gabi+ulan'` is a rainy night |
+
+`props` is who passes by: `jeepney`, `tricycle`, `taho`, `sorbetes`, `balut`, `cat`, plus `laundry` (hanging) and `kids`
+(drawing with chalk). At most four pass at once, whatever the list says.
+
+Set now: **Sipa** at the plaza at hapon, **Luksong Tinik** in the probinsya at umaga, and **Tumba Lata** in an eskinita on a
+rainy night. To try a look first, add it to the address: `games/holen/index.html?scene=baybayin/hapon/sorbetes`.
+
+How it stays out of the way of the game:
+
+- It is drawn first: background, then props, then light and rain, then the game and its HUD on top.
+- It is a pure function of the clock and keeps nothing between frames. It has its own fixed numbers for who passes and when,
+  and never touches a game's random numbers, so the same seed still gives the same run.
+- Walls, ground and props are painted once per light into cached canvases.
+- In the two driving games it replaces what is on the horizon. Gabi ng Aswang is seen from above, so there it changes the
+  ground, light and rain, and has no props. In Sari-sari Tindera it is the view through the store window.
+
+To add a place, add an entry to `SETTINGS` in `engine/scenery.js`; a new passer-by is an entry in `KINDS` in `engine/props.js`.
 
 ## Sound
 
-Every sound is made in the browser with WebAudio; there are no sound files. All eleven games share one library of
+Every sound is made in the browser with WebAudio; there are no sound files. All twelve games share one library of
 effects (`engine/sfx.js`), so a near miss, a coin or a game over sounds the same everywhere. **M** mutes everything.
 
 **Change the volume** in `engine/sfx-config.js`, then reload the game:
@@ -305,7 +376,7 @@ effects (`engine/sfx.js`), so a near miss, a coin or a game over sounds the same
 - To hear one sound by itself, open a game, click once, and type `DA.sfx.near()` in the browser console.
 
 **Tagalog voice callouts (ready, but no recordings yet).** The games already call `DA.sfx.voice('lusot')`,
-`'agaw'`, `'huli'`, `'tumba'`, `'salo'`, `'labas'`, `'doble'`, `'nakita'` and others at the right moments. Without a recording nothing extra plays. To add one:
+`'agaw'`, `'huli'`, `'tumba'`, `'salo'`, `'labas'`, `'doble'`, `'nakita'`, `'taaskamay'` and others at the right moments. Without a recording nothing extra plays. To add one:
 
 1. Make a folder named `voices` next to `games` and put your recording in it, for example `voices/lusot.mp3`.
 2. In `engine/sfx-config.js`, under `voices`, change `lusot: null` to `lusot: 'lusot.mp3'`.
@@ -337,6 +408,8 @@ node record.js --game agawan-base --seed sim46 --start 148.8
 node record.js --game sipa --seed sim32 --start 161.7
 node record.js --game holen --seed sim12 --start 167.05
 node record.js --game taguan --seed sim11 --start 177.21
+node record.js --game chinese-garter --seed sim52 --start 86.98
+node record.js --game sipa --seed sim32 --start 62 --seconds 30 --out scenery-demo
 ```
 
 The first line records Gabi ng Aswang, the second records Harurot Habal (`demo/neon-dash-demo.mp4`, about
@@ -349,7 +422,9 @@ Jeepney Rush (`demo/jeepney-rush-demo.mp4`, about 90 MB), and the fourth for Sar
 records Agawan Base (`demo/agawan-base-demo.mp4`, about 93 MB, ending on the final tag). The ninth records Sipa
 (`demo/sipa-demo.mp4`, about 90 MB, past 200 kicks and ending on the final drop). The tenth
 records Holen (`demo/holen-demo.mp4`, about 90 MB, full of doubles and triples and ending on the last sablay). The eleventh records Taguan
-(`demo/taguan-demo.mp4`, about 88 MB, late rounds with many last-second saves). All the clips are bot footage with the
+(`demo/taguan-demo.mp4`, about 88 MB, late rounds with many last-second saves). The twelfth records Chinese Garter
+(`demo/chinese-garter-demo.mp4`, about 91 MB, the climb from LEEG to TAAS-KAMAY and the last sabit). The last one is a 30-second look at
+Sipa in its plaza scene (`demo/scenery-demo.mp4`). All the clips are bot footage with the
 game's own sound.
 
 The game's own music and effects are recorded in time with the picture and raised to a normal video loudness. Add
@@ -401,6 +476,7 @@ prints how long each lasted. Use it after changing a game's `config.js`. Results
 
 | Game | Runs | Shortest to longest | Median | Reached 3:00 |
 | --- | --- | --- | --- | --- |
+| Chinese Garter | 60 | 1:36 to 3:34 | 3:04 | 34 of 60 |
 | Taguan | 60 | 2:17 to 3:41 | 3:08 | 38 of 60 |
 | Holen | 60 | 1:13 to 4:14 | 3:00 | 31 of 60 |
 | Sipa | 60 | 1:42 to 3:45 | 3:09 | 37 of 60 |
@@ -436,10 +512,14 @@ engine/
   scenes.js              scene stack
   ui.js                  pixel font, bars, panels, menus
   app.js                 ties it all together
+  scenery.js             places a game can be set in, and the `scene` hook
+  timeofday.js           light, night and rain for the scenery
+  props.js               jeepneys, vendors and cats passing in the background
 games/
   games.js               list of games shown in the launcher
   covers.js              the launcher's card pictures, drawn in code
   wika.js                menu words and menus shared by every game
+  chinese-garter/        same file layout as below
   taguan/                same file layout as below
   holen/                 same file layout as below, plus physics.js (rolling and collisions)
   sipa/                  same file layout as below
@@ -467,7 +547,7 @@ demo/                    recorder output (ignored by git)
 
 1. Copy the closer game folder to `games/your-game`. The steps below describe Gabi ng Aswang; in Harurot
    Habal and Jeepney Rush the levels are the lane `patterns` in `config.js`.
-2. Edit `config.js`: title, `storageKey`, palette, enemies, waves, upgrades. Change the `<title>` in `index.html` too.
+2. Edit `config.js`: title, `storageKey`, palette, enemies, waves, upgrades, and a `scene` if you want one. Change the `<title>` in `index.html` too.
 3. Redraw the shapes in `art.js`. Each enemy type needs a function of the same name in `SHAPES`, and
    each upgrade `id` needs one in `ICONS`.
 4. Add an entry to `games/games.js` so it shows in the launcher, and a picture in `games/covers.js` (without one

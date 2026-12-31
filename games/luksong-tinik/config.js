@@ -50,6 +50,9 @@ LT.CONFIG = {
     tuck: (h) => 0.9 - 0.25 * h,        // chance it notices it needs a tiklop
   },
 
+  // Where and when it is played: looks only (engine/scenery.js). Remove the line for the plain kanto.
+  scene: { setting: 'probinsya', time: 'umaga', props: ['taho', 'tricycle', 'cat'] },
+
   // The afternoon wears on: a tint laid over the street
   sky: [
     { at: 0, tint: '#fff2c0', a: 0 }, { at: 90, tint: '#ffd98a', a: 0.05 }, { at: 140, tint: '#ff9d4a', a: 0.15 },

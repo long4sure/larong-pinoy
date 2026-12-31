@@ -24,7 +24,7 @@
     }
     render(ctx) {
       const { view } = this.app, L = ST.layout(view), A = ST.Art, G = L.grid, T = this.t, cx = L.x + L.w / 2;
-      A.street(ctx, view, L, 0);
+      A.street(ctx, view, L, 0, this.t);
       ['mang', 'aling', 'bata', 'lola'].forEach((type, i) => A.suki(ctx, type, (Math.floor(T / 2) + i) % 4 === 3 ? 1 : 0, L.slotX(i), L.counterY + 8 - Math.abs(Math.sin(T * 3 + i)) * 9, 1));
       A.store(ctx, view, L, C.items.length);
       for (let i = 0; i <= C.slots; i++) A.sway(ctx, L.x + DA.clamp(i * L.slotW, 22, L.w - 22), L.winY - 18, i, T);

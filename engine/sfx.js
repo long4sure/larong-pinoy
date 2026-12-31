@@ -127,6 +127,12 @@
       T(up(392, k + hi), up(392, k + hi), 0.15, 'triangle', 0.2, 0.015), ...(o.good ? [T(up(784, k + hi), up(784, k + hi), 0.2, 'sine', 0.12, 0.03), T(up(1568, k + hi), up(1568, k + hi), 0.12, 'sine', 0.04, 0.05)] : [])]; } },
     /** Almost on the ground: two notes that rub, trembling through the slow motion. */
     delikado: { gap: 0.3, big: true, make: () => [N(900, 5200, 0.3, 'bandpass', 0.14), ...[0, 1, 2, 3, 4].flatMap((i) => [T(1245, 1260, 0.07, 'triangle', 0.15 - i * 0.018, i * 0.075), T(1319, 1335, 0.07, 'sine', 0.13 - i * 0.016, i * 0.075)]), T(98, 78, 0.4, 'sine', 0.24)] },
+    /** Rubber let go: a plucked note that wobbles down. o.power 0..1; o.step = how high the garter is. */
+    twang: { gap: 0.09, big: true, make: (o) => { const k = o.power === undefined ? 0.6 : o.power, f = up(147, (o.step || 0) * 2); return [T(f * 1.35, f, 0.09, 'sawtooth', 0.16 * k), ...[0, 1, 2, 3, 4].map((i) => T(f * (i % 2 ? 0.965 : 1.035), f, 0.085, 'sawtooth', 0.13 * k * Math.pow(0.68, i), 0.07 + i * 0.065)), T(f * 2, f * 1.96, 0.36, 'triangle', 0.2 * k, 0.01), N(3000, 900, 0.03, 'bandpass', 0.3 * k)]; } },
+    /** Rubber pulled tight. o.power 0..1 = how high. */
+    unat: { gap: 0.15, big: true, make: (o) => { const f = 190 + 90 * (o.power || 0); return [0, 1, 2, 3, 4, 5].map((i) => T(f + i * 38, f + 26 + i * 40, 0.055, 'sawtooth', 0.05 + i * 0.008, i * 0.05)); } },
+    /** Tangled up in it: a slap of rubber, two dull twangs, a bump. */
+    sabit: { gap: 0.3, big: true, make: () => [N(3400, 600, 0.09, 'lowpass', 0.4), T(330, 110, 0.22, 'sawtooth', 0.14), T(247, 82, 0.3, 'sawtooth', 0.1, 0.12), T(220, 98, 0.34, 'triangle', 0.24, 0.04), T(120, 42, 0.2, 'sine', 0.4, 0.26), N(600, 160, 0.14, 'lowpass', 0.26, 0.26)] },
     thud: { gap: 0.15, big: true, make: () => [T(125, 36, 0.22, 'sine', 0.48), N(700, 160, 0.16, 'lowpass', 0.38), T(320, 210, 0.05, 'square', 0.05)] },
     splash: { gap: 0.15, big: true, make: () => [N(3200, 700, 0.4, 'bandpass', 0.42), N(6200, 2500, 0.26, 'highpass', 0.12, 0.05), T(120, 45, 0.16, 'sine', 0.3)] },
 
@@ -144,7 +150,7 @@
     move: 2.6, select: 1.5, restart: 1.5, over: 0.8, near: 1.2, coin: 1.7, xp: 2, pickup: 1.1, heart: 0.9, grab: 1.8, combo: 1.4, life: 1.8,
     success: 1.1, levelup: 1.2, agaw: 1.4, fanfare: 0.9, tag: 2, hurt: 1.8, crash: 1.3, fail: 0.9, buzzer: 2.2, alert: 1.4, rush: 1.5, siren: 0.7,
     step: 2, dash: 3, whoosh: 3.6, pass: 2.7, lunge: 3.1, jump: 1.5, land: 1.2, slide: 2.3, tuck: 2.2, charge: 2.3, ready: 1.3, brake: 3.3, shot: 2.3,
-    hit: 3, kill: 2.6, bossHit: 2.4, zap: 3.6, pulse: 0.9, throw: 2.6, tumble: 2.3, clink: 2.6, kaba: 0.72, kaluskos: 2.2, kita: 1.5, takas: 0.85, sipol: 1.3, miyaw: 1.2, flick: 2.8, clack: 3.4, pok: 1.8, sablay: 0.75, sipa: 1.5, delikado: 1.4, thud: 1.5, splash: 1.9, pop: 1.6, ask: 1.1, horn: 2.2,
+    hit: 3, kill: 2.6, bossHit: 2.4, zap: 3.6, pulse: 0.9, throw: 2.6, tumble: 2.3, clink: 2.6, kaba: 0.72, kaluskos: 2.2, kita: 1.5, takas: 0.85, sipol: 1.3, miyaw: 1.2, flick: 2.8, clack: 3.4, pok: 1.8, twang: 3, unat: 2.8, sabit: 0.85, sablay: 0.75, sipa: 1.5, delikado: 1.4, thud: 1.5, splash: 1.9, pop: 1.6, ask: 1.1, horn: 2.2,
     shutter: 0.7, raise: 1.2,
   };
   const TURN = [0, 1.4, -1.1, 0.6, -1.8, 2.1, -0.5]; // pitch changes for repeats, in semitones

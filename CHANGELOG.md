@@ -9,6 +9,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ### Changed
 
+- Sipa is now played at the plaza at dusk, Luksong Tinik among the rice fields in the morning, and Tumba Lata in an alley on a
+  rainy night. Rules and balance are unchanged.
 - More compact launcher grid to fit more games on screen: a slimmer header, smaller cards and up to five in a row, so all
   the games fit a 1080p screen without scrolling. The description, controls and bot link moved behind a "?" on each card.
 - Re-recorded the first eight demos with the games' music and sound effects. Bot footage, not stored in git.
@@ -23,6 +25,14 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ### Added
 
+- Shared scenery, time-of-day and ambient-prop system (`engine/scenery.js`, `timeofday.js`, `props.js`): seven places, four
+  times of day, rain, and jeepneys, vendors and cats passing by. A game opts in with one `scene` line in its config, and
+  `?scene=` in the address previews a look. It only draws, so seeded runs are identical with or without it.
+- Chinese Garter: the first rhythm game, with sound from the start. Hop over the rubber garter on the beat as it climbs
+  from TUHOD to TAAS-KAMAY, with side steps, hooks that stretch it, "LUSOT!", slow-motion "DAPLIS!", music that keeps
+  the game's own beat, confetti at the top, and its own auto-play bot.
+- Shared sounds `twang`, `unat` (rubber pulled tight) and `sabit`, and voice hooks for "SABIT!" and the six level names.
+  No recordings are included.
 - Taguan: Filipino hide-and-seek, the first game about spotting, with sound from the start. Look for peeking heads, eyes
   in the dark, rustling and tsinelas, and tag every kid before they reach the base or time runs out. With "NAKITA
   KITA!", last-second "SAKTO!" slow motion, a whistle that makes them giggle, cats that fool you, a street that

@@ -18,7 +18,7 @@ TG.CONFIG = {
 
   field: { w: 720, far: -960, near: 0 },
   base: { x: 0, y: -455, r: 62 },                      // the poste they want to touch
-  scene: (h) => Math.min(1.08, 0.88 + 0.2 * h),        // the street gets bigger: everything stands further apart
+  spread: (h) => Math.min(1.08, 0.88 + 0.2 * h),        // the street gets bigger: everything stands further apart
   slots: [ // where things can stand, before scene() spreads them out from the base
     [-262, -850], [-20, -862], [258, -838], [-215, -712], [36, -700], [232, -690], [-278, -560], [272, -548],
     [-236, -416], [262, -402], [-268, -274], [-24, -246], [240, -262], [-212, -118], [30, -100], [262, -112],

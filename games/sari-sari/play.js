@@ -333,8 +333,8 @@
       const top = this.L === L ? L : this.L;
       cam.snap(view.w / 2, view.h / 2);
       cam.begin(ctx, view, 1);
-      if (this.phaseAge < 2 && this.phase) { A.street(ctx, view, top, this.phase - 1); ctx.globalAlpha = this.phaseAge / 2; }
-      A.street(ctx, view, top, this.phase);
+      if (this.phaseAge < 2 && this.phase) { A.street(ctx, view, top, this.phase - 1, T); ctx.globalAlpha = this.phaseAge / 2; }
+      A.street(ctx, view, top, this.phase, T);
       ctx.globalAlpha = 1;
 
       for (let i = this.pila.length - 1; i >= 0; i--) this.person(ctx, this.pila[i], alpha, T);

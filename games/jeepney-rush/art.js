@@ -89,7 +89,8 @@
   }, 1);
 
   Art.backdrop = (ctx, look, time, sway) => {
-    const hy = V.horizon;
+    const hy = V.horizon, sk = Math.max(0.4, hy / 660);
+    if (DA.scenery.draw(ctx, C.scene, { rect: { x: -60, y: -60, w: V.w + 120, h: hy + 62 }, foot: hy + 2, cx: V.cx + sway, t: time, k: sk, w: Math.ceil((V.w + 700) / sk), h: 640, lane: -4, ground: false })) return;
     ctx.drawImage(gradient('sky', look.top, look.low).canvas, -60, -60, V.w + 120, hy + 62);
     const x = V.cx + V.w * 0.2 + sway * 0.4;
     if (!look.rain) { DA.glow(ctx, x, hy * 0.62, 210, '#fff2b0', 0.9); dotSprite(ctx, x, hy * 0.62, 46, '#fffbe0'); }

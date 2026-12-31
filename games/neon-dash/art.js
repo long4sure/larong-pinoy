@@ -69,7 +69,8 @@
   };
 
   Art.backdrop = (ctx, look, time, sway) => {
-    const hy = V.horizon;
+    const hy = V.horizon, sk = Math.max(0.4, hy / 660);
+    if (DA.scenery.draw(ctx, C.scene, { rect: { x: -60, y: -60, w: V.w + 120, h: hy + 62 }, foot: hy + 2, cx: V.cx + sway, t: time, k: sk, w: Math.ceil((V.w + 700) / sk), h: 640, lane: -4, ground: false })) return;
     const sky = DA.sprite('sky' + look.sky, 64, (g) => {
       const grad = g.createLinearGradient(0, -32, 0, 32);
       grad.addColorStop(0, P.bg); grad.addColorStop(0.5, DA.mix(P.bg, look.sky, 0.55)); grad.addColorStop(1, look.sky);

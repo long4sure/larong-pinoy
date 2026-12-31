@@ -222,6 +222,7 @@
 
   Art.street = (ctx, play, rect) => {
     const { x, y, w, h } = rect, far = C.field.far - 34, edge = C.field.w / 2 + 112, T = play.real;
+    if (DA.scenery.draw(ctx, C.scene, { rect, foot: far, t: T, w: 2200, h: 640, edge, near: 170 - far })) return;
     // Sky and the row of houses at the end of the street
     if (y < far) {
       ctx.drawImage(gradient().canvas, x, far - 560, w, 560); if (y < far - 560) { ctx.fillStyle = '#2f9df0'; ctx.fillRect(x, y, w, far - 559 - y); }

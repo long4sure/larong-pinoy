@@ -52,7 +52,7 @@
 
     // ---- A round ------------------------------------------------------------------
     newRound() {
-      const r = this.rng, h = this.heat, s = C.scene(h), n = H.count(h), b = C.base;
+      const r = this.rng, h = this.heat, s = C.spread(h), n = H.count(h), b = C.base;
       const shuffle = (a) => a.map((v) => [r.next(), v]).sort((x, y) => x[0] - y[0]).map((q) => q[1]);
       this.level++; this.lost = 0;
       const deck = []; while (deck.length < C.slots.length) deck.push(...shuffle(C.things));
@@ -298,7 +298,7 @@
 
     /** Camera: the whole street always fits, so every tell can be seen. */
     frame(dt) {
-      const { view } = this.app, tall = view.h > view.w, top = tall ? 268 : 84, low = tall ? 34 : 0, s = this.demo ? 1 : C.scene(this.heat), y0 = C.base.y + (C.field.far + 12 - C.base.y) * s, y1 = 112;
+      const { view } = this.app, tall = view.h > view.w, top = tall ? 268 : 84, low = tall ? 34 : 0, s = this.demo ? 1 : C.spread(this.heat), y0 = C.base.y + (C.field.far + 12 - C.base.y) * s, y1 = 112;
       const z = Math.min(view.w / (C.field.w * s + 40), (view.h - top - low) / (y1 - y0)), y = (y0 + y1) / 2 - (top - low) / 2 / z;
       this.cam.px = this.cam.x; this.cam.py = this.cam.y;
       this.cam.zoom = dt >= 1 ? z : DA.lerp(this.cam.zoom, z, DA.damp(4, dt)); this.cam.x = 0; this.cam.y = dt >= 1 ? y : DA.lerp(this.cam.y, y, DA.damp(4, dt));

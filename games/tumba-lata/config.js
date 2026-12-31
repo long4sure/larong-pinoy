@@ -66,6 +66,9 @@ TL.CONFIG = {
     fear: (h) => 95 - 45 * h,           // how much room it likes from a taya
   },
 
+  // Where and when it is played: looks only (engine/scenery.js). Remove the line for the plain kanto.
+  scene: { setting: 'eskinita', time: 'gabi+ulan', props: ['balut', 'cat', 'laundry'] },
+
   // The afternoon wears on: a tint laid over the street
   sky: [
     { at: 0, tint: '#fff2c0', a: 0 }, { at: 90, tint: '#ffd98a', a: 0.05 }, { at: 140, tint: '#ff9d4a', a: 0.17 },

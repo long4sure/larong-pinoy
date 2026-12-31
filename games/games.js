@@ -2,6 +2,13 @@
  * id = folder name inside /games. The card picture is drawn in covers.js. */
 window.DA_GAMES = [
   {
+    id: 'chinese-garter',
+    title: 'Chinese Garter',
+    blurb: 'Tuhod, hita, baywang... Sabay sa palakpak, lampasan ang garter hanggang taas-kamay!',
+    kontrol: 'Pindutin o Space pag tumapat sa bilog; kaliwa / kanan sa may arrow; pindutin nang matagal sa kawit',
+    colors: ['#ff3f8f', '#ffd23f', '#2a9df4', '#3aa655', '#e63946'],
+  },
+  {
     id: 'taguan',
     title: 'Taguan',
     blurb: 'Tagu-taguan, maliwanag ang buwan! Hanapin silang lahat bago sila makabalik sa base.',
